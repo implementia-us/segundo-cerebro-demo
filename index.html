@@ -86,6 +86,10 @@ section{padding:28px 0}
 .zoomctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:4}
 .zoomctl button{width:40px;height:40px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;font-weight:800;line-height:1}
 .roleline{font-size:13px;font-weight:700;color:var(--ink);background:var(--surface2);border-radius:10px;padding:9px 12px}
+.tourbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface2);border-radius:12px;padding:10px 12px}
+.tourbtn{border:0;border-radius:999px;background:var(--navy);color:#fff;font-weight:800;font-size:13.5px;padding:10px 16px;min-height:42px}
+@media(prefers-color-scheme:dark){.tourbtn{background:#fff;color:#0c1e33}}
+.tourbar span{font-size:12.5px;color:var(--muted);font-weight:600}
 .chipbtn{cursor:pointer;font:inherit;text-align:left}
 .chipbtn:hover{border-color:var(--teal)}
 .detail{border-left:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:14px}
@@ -210,7 +214,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
 
   <!-- BRAIN -->
   <section id="cerebro">
-    <div class="sec-head"><div><h2>El Segundo Cerebro de Vertex, completo</h2><p>Esto ya no es un diagrama de 12 cajitas: es la empresa entera en puntos vivos. Cada área se abre en su gente, sus sistemas, sus procesos y sus agentes de IA. Tocá Inventario y ves al jefe de depósito y a los almaceneros. Tocá Compras y ves al comprador, al jefe de compras y al negociador IA. Tocá Ventas y CRM y ves sus seis workflows armados paso a paso, cada uno con su disparador y lo que automatiza. Buscá cualquier punto o filtrá por área.</p></div><span class="chip" id="brainChip">Cargando el cerebro…</span></div>
+    <div class="sec-head"><div><h2>El Segundo Cerebro de Vertex, completo</h2><p>Esto ya no es un diagrama de 12 cajitas: es la empresa entera en puntos vivos. Cada área se abre en su gente, sus sistemas, sus procesos y sus agentes de IA. Tocá Inventario y ves al jefe de depósito y a los almaceneros. Tocá Compras y ves al comprador, al jefe de compras y al negociador IA. Tocá Ventas y CRM y ves sus seis workflows armados paso a paso, cada uno con su disparador y lo que automatiza. Tocá Recepción y ves a la recepcionista y a la recepción IA: quién recibe cada contacto, cómo se deriva al área correcta y qué queda registrado. Buscá cualquier punto o filtrá por área.</p></div><span class="chip" id="brainChip">Cargando el cerebro…</span></div>
     <div class="brain-shell">
       <div class="stats-row">
         <div class="stat"><b id="stTotal">–</b><span>Puntos conectados</span></div>
@@ -226,6 +230,10 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
         </div>
         <div class="filters" id="filters" aria-label="Filtrar por área"></div>
         <p style="font-size:12.5px;color:var(--muted)">Tocá cualquier punto para ver quién lo maneja y con qué se conecta. Con los botones + y − acercás el mapa para tocar los puntos chicos.</p>
+        <div class="tourbar">
+          <button class="tourbtn" id="tourBtn" type="button">▶ Recorrido automático</button>
+          <span id="tourStatus">Cuando esta sección llega a la pantalla, el cerebro se recorre solo: se abre área por área para que se vea todo sin tocar nada. Si tocás un punto, el recorrido se frena y explorás vos.</span>
+        </div>
       </div>
       <div class="brain-layout">
         <div class="cloud">
@@ -250,6 +258,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
     <div class="sec-head"><div><h2>Qué hace cada pieza</h2><p>La presentación no vende software suelto. Vende una empresa donde cada pieza alimenta a la siguiente.</p></div></div>
     <div class="grid3">
       <article class="card"><div class="icon" style="background:var(--teal-soft);color:var(--teal)">ERP</div><h3>ERP: el centro de operaciones</h3><p>Órdenes, proyectos, inventario, compras y facturación viven en un solo sistema. Si algo se vende, el stock baja. Si algo se compra, el costo entra al proyecto.</p><ul><li>Una sola base de clientes, productos y precios</li><li>Estados en tiempo real, sin versiones viejas</li></ul></article>
+      <article class="card"><div class="icon" style="background:var(--rose-soft);color:var(--rose)">REC</div><h3>Recepción: la puerta de entrada</h3><p>Todo el que llega pasa primero por acá. La recepcionista y la recepción IA reciben a cada persona, entienden qué necesita y la derivan al área correcta, con todo anotado en el sistema.</p><ul><li>Recibe llamadas, WhatsApps, mails, web y visitas en una sola bandeja</li><li>Deriva cada tema a ventas, soporte, compras o contabilidad</li><li>Agenda turnos, toma mensajes con su urgencia y registra cada visita</li><li>La recepción IA atiende las 24 horas cuando no hay nadie en la oficina</li></ul></article>
       <article class="card"><div class="icon" style="background:var(--blue-soft);color:var(--blue)">CRM</div><h3>CRM: ninguna oportunidad se pierde</h3><p>Cada consulta queda registrada con dueño, etapa y próximo paso. El vendedor ve su pipeline y el dueño ve el de todos. Y adentro del CRM ya corren seis workflows armados, que trabajan solos las 24 horas:</p><ul><li><b>Entrada de lead nuevo:</b> crea la ficha, califica, asigna al vendedor y da la bienvenida en menos de un minuto</li><li><b>Seguimiento sin respuesta:</b> mensajes automáticos a las 24 h, a las 72 h y a los 7 días</li><li><b>Cotización enviada:</b> aviso al cliente, control de apertura y alerta al gerente en montos grandes</li><li><b>Visita agendada:</b> confirmación, recordatorios y reagenda automática si el cliente cancela</li><li><b>Venta ganada:</b> crea el proyecto en el ERP, reserva el stock y genera la factura en QuickBooks</li><li><b>Postventa y reactivación:</b> encuesta, reseña en Google, referidos y reactivación mensual de leads fríos</li></ul></article>
       <article class="card"><div class="icon" style="background:var(--green-soft);color:var(--green)">QB</div><h3>QuickBooks: la contabilidad al día</h3><p>La factura nace de la cotización aprobada, el cobro se concilia solo y el contador entra a ver todo sin pedir planillas.</p><ul><li>Facturas, pagos y saldos sincronizados</li><li>Impuestos y reportes listos para cerrar el mes</li></ul></article>
       <article class="card"><div class="icon" style="background:var(--violet-soft);color:var(--violet)">IA</div><h3>Vendedor IA 24/7</h3><p>Responde en segundos por WhatsApp y web, califica, agenda la visita y deja todo anotado en el CRM. A las 3 de la mañana también.</p><ul><li>Responde con los precios y reglas de la empresa</li><li>Deriva a un humano cuando hace falta criterio</li></ul></article>
@@ -333,6 +342,19 @@ var AREAS=[
 ["API e integraciones","sistema","La puerta por donde se conectan las herramientas nuevas: bancos, tiendas, logística y cualquier sistema futuro.","QuickBooks Online"],
 ["Administrador del sistema","persona","La persona que cuida el cerebro: altas de usuarios, permisos, respaldos y que todo siga conectado.","Soporte interno IA"],
 ["Soporte interno IA","agente","El equipo le pregunta por chat cómo se hace cada cosa en el sistema y responde con el manual interno. Frena los tickets tontos antes de que lleguen.","Administrador del sistema"]
+]},
+{id:"recepcion",name:"Recepción",color:"#be123c",hubDesc:"La puerta de entrada de la empresa. Todo el que llega, por teléfono, WhatsApp, mail, la web o en persona, pasa primero por recepción: se lo recibe, se entiende qué necesita y se lo deriva al área correcta, con todo anotado en el sistema. Nadie queda esperando en la entrada ni flotando en el chat personal de nadie.",links:["Ventas y CRM","Atención al Cliente","Agentes IA"],items:[
+["Recepcionista","persona","La cara de la empresa: recibe a clientes, proveedores y visitas, atiende el teléfono y deriva cada tema a quien corresponde. Trabaja con la bandeja de entrada al lado, así que sabe en todo momento qué está esperando cada área.","Derivación inteligente"],
+["Recepcionista turno tarde","persona","Toma la posta del turno mañana sin perder el hilo: cada mensaje, visita y derivación del día quedó escrito en el sistema.","Derivación inteligente"],
+["Central telefónica","sistema","Un solo número de entrada para toda la empresa, con derivación inteligente y registro de llamadas. Ninguna llamada queda sonando en un celular personal.","Central de WhatsApp"],
+["Buzón de entrada único","sistema","Teléfono, WhatsApp, mail, web y redes entran por la misma puerta y se ordenan en una sola bandeja, lista para derivar.","Central de WhatsApp"],
+["Registro de visitas","sistema","Toda visita queda registrada: quién vino, a ver a quién, a qué hora entró y a qué hora salió. Recepción avisa al anfitrión en el momento en que llega su visita.","Recepcionista"],
+["Derivación inteligente","proceso","Cada contacto que entra se clasifica en el momento: venta, soporte, cobro, proveedor o visita, y llega al área correcta con todo el contexto ya cargado. Derivar deja de depender de la memoria de la recepcionista.","Pipeline comercial|Mesa de ayuda"],
+["Toma de mensajes","proceso","Si la persona buscada no está, el mensaje queda escrito en el sistema con nombre, motivo y urgencia, y le llega al instante. Nada se pierde en un papelito pegado en un monitor.","Recepcionista"],
+["Agenda de recepción","proceso","Turnos, entregas y reuniones que pasan por recepción, coordinados con las agendas de ventas y operaciones para que nadie se pise.","Agenda de visitas"],
+["Atención a proveedores","proceso","Los proveedores se reciben, se registran y se derivan a compras con su remito o su factura ya cargados en el sistema.","Órdenes de compra"],
+["Recepción IA 24/7","agente","Atiende el teléfono, el WhatsApp y el chat cuando no hay nadie en la oficina: recibe la consulta, identifica qué necesita la persona y la deriva al área correcta, agenda el turno o toma el mensaje. La empresa nunca suena ocupada ni cerrada.","Vendedor IA de WhatsApp|Derivación inteligente"],
+["Clasificador IA de consultas","agente","Escucha o lee cada consulta que entra y detecta la intención y la urgencia: lo urgente suena en el momento, lo demás entra en la cola ordenada del área que corresponde.","Derivación inteligente"]
 ]},
 {id:"ventas",name:"Ventas y CRM",color:"#1e4fd8",hubDesc:"Donde vive cada oportunidad. Ningún interesado queda suelto en un chat: entra, se le asigna un responsable y avanza por un pipeline visible para todo el equipo. Adentro ya corren seis workflows armados paso a paso: entrada de lead nuevo, seguimiento sin respuesta, cotización enviada, visita agendada, venta ganada y postventa con reactivación. Tocá cada workflow y mirá su disparador, sus pasos y lo que automatiza.",links:["ERP Central","Agentes IA","Marketing"],items:[
 ["Pipeline comercial","sistema","Todas las oportunidades en columnas visibles: nuevo, cotizando, negociando y cerrado. El dueño ve el pipeline completo de un vistazo.","Tablero del dueño"],
@@ -491,7 +513,7 @@ var AREAS=[
 ]}
 ];
 var FLOW=[
- {t:"Escribe el cliente",s:"WhatsApp, 9:42 PM",who:"Vendedor IA 24/7",d:"Un interesado escribe fuera de horario. El agente responde en segundos, pregunta presupuesto, zona y urgencia, y ofrece horarios de visita. La conversación completa queda guardada."},
+ {t:"Escribe el cliente",s:"WhatsApp, 9:42 PM",who:"Recepción + Vendedor IA",d:"Un interesado escribe fuera de horario. La recepción IA lo recibe en segundos, entiende qué necesita y lo deriva al vendedor IA, que pregunta presupuesto, zona y urgencia y ofrece horarios de visita. La conversación completa queda guardada y derivada, sin que nadie la haya tocado."},
  {t:"Entra al CRM",s:"Lead calificado",who:"CRM Comercial",d:"El lead nace en el CRM con origen, datos y puntaje de calificación. Se le asigna un vendedor y queda programado el seguimiento. Nada depende de que alguien se acuerde."},
  {t:"Visita y medición",s:"Agenda automática",who:"Equipo de Ventas",d:"La visita se agenda sola en el calendario del vendedor, con la dirección y el historial de la conversación adjuntos. El cliente recibe confirmación y recordatorio."},
  {t:"Cotización en el ERP",s:"Precios y stock reales",who:"ERP Central",d:"El vendedor arma la cotización con precios vigentes y stock disponible. El margen se calcula en el momento. El cliente la recibe y la aprueba desde el teléfono."},
@@ -703,6 +725,70 @@ document.getElementById("zreset").addEventListener("click",function(){ VB={x:0,y
   document.getElementById("brainChip").textContent=nodes.length+" puntos · "+AREAS.length+" áreas · tocá para explorar";
 })();
 selectNode(AREAS[0].hub.id);
+/* Recorrido automático: cuando el cerebro entra en pantalla al hacer scroll,
+   se abre área por área, con zoom y detalle, para que se vea todo sin tocar nada.
+   Cualquier toque del visitante lo frena y le deja el control. */
+var tourOrder=AREAS.map(function(a){ return a.name; });
+var tourState={running:false,armed:true,idx:0,timer:null};
+var tourBtn=document.getElementById("tourBtn"), tourStatus=document.getElementById("tourStatus");
+var tourPref={"Recepción":"Recepción IA 24/7","Ventas y CRM":"Workflow: Entrada de lead nuevo","Agentes IA":"Vendedor IA de WhatsApp"};
+function featuredOf(areaName){
+  if(tourPref[areaName] && byName[tourPref[areaName]]) return byName[tourPref[areaName]];
+  var items=nodes.filter(function(n){ return n.kind!=="area" && n.area===areaName; });
+  for(var i=0;i<items.length;i++){ if(items[i].kind==="persona") return items[i]; }
+  for(var j=0;j<items.length;j++){ if(items[j].kind==="agente") return items[j]; }
+  return items[0]||null;
+}
+function tourShow(){
+  if(!tourState.running) return;
+  var pos=tourState.idx % tourOrder.length;
+  var name=tourOrder[pos];
+  setFilter(name);
+  tourStatus.textContent="Recorrido automático: "+name+" ("+(pos+1)+" de "+tourOrder.length+"). Ahora se abre un punto destacado del área.";
+  tourState.timer=setTimeout(function(){
+    if(!tourState.running) return;
+    var f=featuredOf(name);
+    if(f) selectNode(f.id);
+    tourState.timer=setTimeout(function(){
+      if(!tourState.running) return;
+      tourState.idx++;
+      tourShow();
+    },3200);
+  },2600);
+}
+function tourStart(){
+  if(tourState.running) return;
+  tourState.running=true; tourState.armed=true;
+  tourBtn.textContent="⏸ Pausar el recorrido";
+  tourShow();
+}
+function tourPause(manual){
+  if(tourState.timer){ clearTimeout(tourState.timer); tourState.timer=null; }
+  tourState.running=false;
+  if(manual){
+    tourState.armed=false;
+    tourBtn.textContent="▶ Reanudar el recorrido";
+    tourStatus.textContent="Recorrido en pausa. Explorá tocando cualquier punto, o reanudá el recorrido cuando quieras.";
+  } else {
+    tourBtn.textContent="▶ Recorrido automático";
+  }
+}
+tourBtn.addEventListener("click",function(){ if(tourState.running) tourPause(true); else tourStart(); });
+svg.addEventListener("pointerdown",function(){ if(tourState.running) tourPause(true); });
+filtersEl.addEventListener("pointerdown",function(){ if(tourState.running) tourPause(true); });
+detail.addEventListener("pointerdown",function(e){ if(tourState.running && e.target.closest && e.target.closest("[data-go]")) tourPause(true); });
+q.addEventListener("focus",function(){ if(tourState.running) tourPause(true); });
+document.querySelectorAll(".zoomctl button").forEach(function(b){ b.addEventListener("pointerdown",function(){ if(tourState.running) tourPause(true); }); });
+var PRM=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if("IntersectionObserver" in window && !PRM){
+  var brainIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ if(tourState.armed && !tourState.running) tourStart(); }
+      else if(tourState.running){ tourPause(false); }
+    });
+  },{threshold:0.15});
+  brainIO.observe(document.getElementById("cerebro"));
+}
 var flowWrap=document.getElementById('flowSteps'), flowDetail=document.getElementById('flowDetail');
 FLOW.forEach(function(f,i){
   var b=document.createElement('button'); b.className='step'+(i===0?' active':''); b.setAttribute('role','tab');
