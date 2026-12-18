@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Segundo Cerebro Demo: Empresa Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --surface2:#e6ebef; --ink:#0f1a24; --muted:#5b6b7a; --line:#d6dde3;
+  --teal:#0a7a6e; --teal-soft:#d9f0eb; --blue:#1e4fd8; --blue-soft:#dbe6ff; --amber:#b7790a; --amber-soft:#fdeecb;
+  --violet:#6d3bd1; --violet-soft:#e9e0ff; --rose:#c2414a; --rose-soft:#ffe0e2; --green:#16794a; --green-soft:#d6f2df;
+  --navy:#0c1e33; --navy2:#122a46;
+  --radius:18px; --shadow:0 10px 30px rgba(15,26,36,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0a1119; --surface:#121e2b; --surface2:#1a2a3c; --ink:#eef3f7; --muted:#9db0c0; --line:#26394d; --teal-soft:#123a36; --blue-soft:#1a2f66; --amber-soft:#3d2f0a; --violet-soft:#2e1f5c; --rose-soft:#3d1e22; --green-soft:#143627; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.55}
+a{color:var(--blue)}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+p{margin:0}
+button{min-height:44px;cursor:pointer;font-family:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px}
+.brand-dot{width:36px;height:36px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Sora";font-weight:800}
+@media(prefers-color-scheme:dark){.brand-dot{background:#fff;color:#0c1e33}}
+.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.hero{padding:34px 0 10px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--teal-soft);color:var(--teal);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.hero h1{font-size:clamp(36px,6vw,62px);margin:16px 0 14px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.lead{font-size:18px;color:var(--muted);max-width:620px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px}
+.btn-dark{background:var(--navy);color:#fff}
+@media(prefers-color-scheme:dark){.btn-dark{background:#fff;color:#0c1e33}}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.hero-card{background:var(--navy);color:#fff;border-radius:24px;padding:22px;position:relative;overflow:hidden}
+.hero-card h3{font-size:20px;margin-bottom:10px}
+.hero-card p{color:#cbd8e6;font-size:14px}
+.kpi-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px}
+.kpi b{font-family:"Sora";font-size:22px;display:block}
+.kpi span{font-size:12px;color:#b9c9da;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.note{font-size:12px;color:#8fa6bb;margin-top:14px}
+section{padding:28px 0}
+.sec-head{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2{font-size:clamp(26px,4vw,36px)}
+.sec-head p{color:var(--muted);max-width:620px;margin-top:8px}
+.brain-shell{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.brain-layout{display:grid;grid-template-columns:1.55fr .95fr;min-height:560px}
+@media(max-width:900px){.brain-layout{grid-template-columns:1fr}}
+.cloud{position:relative;background:radial-gradient(circle at 50% 46%, var(--teal-soft) 0, transparent 45%), linear-gradient(180deg,var(--surface) 0%,var(--surface2) 100%);overflow:hidden}
+.cloud svg{display:block;width:100%;height:auto}
+.cloud [data-nid]{cursor:pointer}
+.hlabel{font-size:16.5px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px}
+.nlabel{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+.stats-row{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--surface)}
+.stat{flex:1 1 130px;padding:13px 16px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{font-family:"Sora";font-size:23px;display:block;line-height:1.05}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.controls{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.searchbox{position:relative;max-width:560px;width:100%}
+.searchbox input{width:100%;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;min-height:46px}
+.qres{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);z-index:6;display:none;max-height:320px;overflow-y:auto}
+.qres button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 14px;font-size:14px;text-align:left;color:var(--ink);min-height:44px}
+.qres button:last-child{border-bottom:0}
+.qres button small{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.qdot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.fchip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:700;min-height:38px;display:inline-flex;align-items:center;gap:7px}
+.fchip.on{color:#fff;border-color:transparent}
+.zoomctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:4}
+.zoomctl button{width:40px;height:40px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;font-weight:800;line-height:1}
+.roleline{font-size:13px;font-weight:700;color:var(--ink);background:var(--surface2);border-radius:10px;padding:9px 12px}
+.chipbtn{cursor:pointer;font:inherit;text-align:left}
+.chipbtn:hover{border-color:var(--teal)}
+.detail{border-left:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:14px}
+@media(max-width:900px){.detail{border-left:0;border-top:1px solid var(--line)}}
+.detail-badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px}
+.detail h3{font-size:24px}
+.detail p{color:var(--muted);font-size:15px}
+.detail ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.detail ul li{margin:5px 0}
+.detail ul li b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--surface2);padding:7px 10px;border-radius:999px}
+.metric{background:var(--surface2);border-radius:14px;padding:14px}
+.metric b{font-family:"Sora";font-size:20px;display:block}
+.metric span{font-size:13px;color:var(--muted)}
+@media(max-width:640px){
+  .topbar-in{flex-direction:column;align-items:flex-start;padding:10px 0}
+  .brand{font-size:15px}
+  .brand span.sub{display:none}
+  .nav{justify-content:flex-start}
+  .nav a{padding:8px 10px;font-size:12px}
+  .stat{flex:1 1 33%;padding:10px 12px}
+  .stat b{font-size:19px}
+  .hlabel{font-size:15px}
+  .nlabel{font-size:12px}
+  .controls{padding:12px}
+  .zoomctl button{width:38px;height:38px;min-height:38px}
+}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);font-weight:700}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;width:100%}
+.step.active{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.step-num{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:10px}
+@media(prefers-color-scheme:dark){.step-num{background:#fff;color:#0c1e33}}
+.step b{font-size:14px;display:block;line-height:1.25}
+.step span{font-size:12px;color:var(--muted);display:block;margin-top:5px;line-height:1.4}
+.flow-detail{margin-top:12px;background:var(--navy);color:#fff;border-radius:18px;padding:20px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+@media(max-width:700px){.flow-detail{grid-template-columns:1fr}}
+.flow-detail h3{font-size:20px}
+.flow-detail p{color:#cbd8e6;font-size:14px;margin-top:6px}
+.flow-detail .who{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:rgba(255,255,255,.12);padding:10px 12px;border-radius:999px;text-align:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:18px;margin:10px 0 8px}
+.card p,.card li{color:var(--muted);font-size:14px}
+.card ul{margin:8px 0 0;padding-left:18px}
+.icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:"Sora";font-weight:800;font-size:13px}
+.dash{background:var(--navy);color:#fff;border-radius:24px;padding:22px;overflow:hidden}
+.dash-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+@media(max-width:800px){.dash-grid{grid-template-columns:1fr 1fr}}
+.dash-kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px}
+.dash-kpi b{font-family:"Sora";font-size:24px;display:block}
+.dash-kpi span{font-size:12px;color:#aebfd1;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.dash-cols{display:grid;grid-template-columns:1.2fr .8fr;gap:10px;margin-top:10px}
+@media(max-width:800px){.dash-cols{grid-template-columns:1fr}}
+.dash-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px}
+.dash-box h4{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#cbd8e6}
+.bar-row{display:grid;grid-template-columns:110px 1fr 52px;gap:8px;align-items:center;font-size:13px;margin:9px 0}
+.bar{height:9px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.task{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px}
+.task:last-child{border:0}
+.pill{font-size:11px;font-weight:800;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.compare{grid-template-columns:1fr}}
+.compare .bad{border-top:5px solid var(--rose)}
+.compare .good{border-top:5px solid var(--teal)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.timeline{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.timeline{grid-template-columns:1fr}}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.phase span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.phase h3{font-size:17px;margin:8px 0}
+.phase p{font-size:14px;color:var(--muted)}
+.script{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;grid-template-columns:.7fr 1.3fr;gap:20px}
+@media(max-width:800px){.script{grid-template-columns:1fr}}
+.script blockquote{margin:0;font-size:17px;line-height:1.6;font-weight:600}
+.script ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px}
+.script li{margin:7px 0}
+footer{padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <div class="brand"><span class="brand-dot">2C</span> Segundo Cerebro <span class="sub" style="color:var(--muted);font-weight:600">· Demo para presentar</span></div>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#cerebro">El cerebro</a><a href="#flujo">Flujo del cliente</a><a href="#modulos">Módulos</a><a href="#tablero">Tablero</a><a href="#plan">Plan</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <div class="hero"><div class="hero-grid">
+    <div>
+      <span class="eyebrow">Empresa ficticia de ejemplo · Vertex Build Co.</span>
+      <h1>Una empresa entera, conectada como <em>un solo cerebro.</em></h1>
+      <p class="lead">Esto es lo que ve un dueño cuando ventas, operaciones, inventario y contabilidad dejan de vivir en planillas sueltas. Un ERP en el centro, un CRM que sigue cada oportunidad, QuickBooks sincronizado y dos asistentes de IA trabajando todo el día.</p>
+      <div class="hero-cta">
+        <a class="btn btn-dark" href="#cerebro">Recorrer el cerebro</a>
+        <a class="btn btn-ghost" href="#flujo">Ver un cliente de principio a fin</a>
+      </div>
+      <p style="margin-top:14px;font-size:13px;color:var(--muted)">Tocá cualquier punto del mapa. Cada módulo muestra qué hace, con qué se conecta y qué problema resuelve. Todos los nombres y números de esta página son de ejemplo.</p>
+    </div>
+    <aside class="hero-card">
+      <h3>La idea en 20 segundos</h3>
+      <p>El cliente escribe una vez. El dato viaja solo: del chat a la cotización, de la cotización a la factura, de la factura al proyecto y del proyecto al tablero del dueño. Nadie vuelve a tipear lo mismo.</p>
+      <div class="kpi-row">
+        <div class="kpi"><b>1</b><span>Dato que se carga</span></div>
+        <div class="kpi"><b id="kpiTotal">149</b><span>Puntos conectados</span></div>
+        <div class="kpi"><b>24/7</b><span>Atención comercial</span></div>
+        <div class="kpi"><b>0</b><span>Planillas sueltas</span></div>
+      </div>
+      <p class="note">Vertex Build Co. es una constructora ficticia creada solo para esta demostración. Sirve igual para cualquier rubro: servicios, comercio, salud, logística o manufactura.</p>
+    </aside>
+  </div></div>
+
+  <!-- BRAIN -->
+  <section id="cerebro">
+    <div class="sec-head"><div><h2>El Segundo Cerebro de Vertex, completo</h2><p>Esto ya no es un diagrama de 12 cajitas: es la empresa entera en puntos vivos. Cada área se abre en su gente, sus sistemas, sus procesos y sus agentes de IA. Tocá Inventario y ves al jefe de depósito y a los almaceneros. Tocá Compras y ves al comprador, al jefe de compras y al negociador IA. Tocá Ventas y CRM y ves sus seis workflows armados paso a paso, cada uno con su disparador y lo que automatiza. Buscá cualquier punto o filtrá por área.</p></div><span class="chip" id="brainChip">Cargando el cerebro…</span></div>
+    <div class="brain-shell">
+      <div class="stats-row">
+        <div class="stat"><b id="stTotal">–</b><span>Puntos conectados</span></div>
+        <div class="stat"><b id="stAreas">–</b><span>Áreas de la empresa</span></div>
+        <div class="stat"><b id="stPeople">–</b><span>Personas con rol</span></div>
+        <div class="stat"><b id="stAgents">–</b><span>Agentes de IA</span></div>
+        <div class="stat"><b id="stSys">–</b><span>Sistemas y procesos</span></div>
+      </div>
+      <div class="controls">
+        <div class="searchbox">
+          <input id="q" type="search" placeholder="Buscar un punto: almacenero, comprador, cobrador, stock…" aria-label="Buscar un punto del cerebro">
+          <div class="qres" id="qres"></div>
+        </div>
+        <div class="filters" id="filters" aria-label="Filtrar por área"></div>
+        <p style="font-size:12.5px;color:var(--muted)">Tocá cualquier punto para ver quién lo maneja y con qué se conecta. Con los botones + y − acercás el mapa para tocar los puntos chicos.</p>
+      </div>
+      <div class="brain-layout">
+        <div class="cloud">
+          <svg id="cloudSvg" viewBox="0 0 1160 880" role="img" aria-label="Nube de puntos del segundo cerebro de Vertex Build Co."></svg>
+          <div class="zoomctl"><button id="zin" aria-label="Acercar el mapa">+</button><button id="zout" aria-label="Alejar el mapa">−</button><button id="zreset" aria-label="Ver el mapa completo">⟲</button></div>
+        </div>
+        <aside class="detail" id="detail" aria-live="polite"></aside>
+      </div>
+      <div class="legend"><span>Cada color es un área de la empresa</span><span>● con borde blanco: persona</span><span>◆ rombo: agente de IA</span><span>● pleno: sistema</span><span>● chico y suave: proceso automático</span></div>
+    </div>
+  </section>
+
+  <!-- FLOW -->
+  <section id="flujo">
+    <div class="sec-head"><div><h2>Un cliente nuevo, de principio a fin</h2><p>Seguí el recorrido. Es el mismo dato viajando por toda la empresa, sin cortes y sin que nadie lo pierda en un WhatsApp.</p></div></div>
+    <div class="flow" id="flowSteps" role="tablist" aria-label="Flujo del cliente"></div>
+    <div class="flow-detail" id="flowDetail"></div>
+  </section>
+
+  <!-- MODULES -->
+  <section id="modulos">
+    <div class="sec-head"><div><h2>Qué hace cada pieza</h2><p>La presentación no vende software suelto. Vende una empresa donde cada pieza alimenta a la siguiente.</p></div></div>
+    <div class="grid3">
+      <article class="card"><div class="icon" style="background:var(--teal-soft);color:var(--teal)">ERP</div><h3>ERP: el centro de operaciones</h3><p>Órdenes, proyectos, inventario, compras y facturación viven en un solo sistema. Si algo se vende, el stock baja. Si algo se compra, el costo entra al proyecto.</p><ul><li>Una sola base de clientes, productos y precios</li><li>Estados en tiempo real, sin versiones viejas</li></ul></article>
+      <article class="card"><div class="icon" style="background:var(--blue-soft);color:var(--blue)">CRM</div><h3>CRM: ninguna oportunidad se pierde</h3><p>Cada consulta queda registrada con dueño, etapa y próximo paso. El vendedor ve su pipeline y el dueño ve el de todos. Y adentro del CRM ya corren seis workflows armados, que trabajan solos las 24 horas:</p><ul><li><b>Entrada de lead nuevo:</b> crea la ficha, califica, asigna al vendedor y da la bienvenida en menos de un minuto</li><li><b>Seguimiento sin respuesta:</b> mensajes automáticos a las 24 h, a las 72 h y a los 7 días</li><li><b>Cotización enviada:</b> aviso al cliente, control de apertura y alerta al gerente en montos grandes</li><li><b>Visita agendada:</b> confirmación, recordatorios y reagenda automática si el cliente cancela</li><li><b>Venta ganada:</b> crea el proyecto en el ERP, reserva el stock y genera la factura en QuickBooks</li><li><b>Postventa y reactivación:</b> encuesta, reseña en Google, referidos y reactivación mensual de leads fríos</li></ul></article>
+      <article class="card"><div class="icon" style="background:var(--green-soft);color:var(--green)">QB</div><h3>QuickBooks: la contabilidad al día</h3><p>La factura nace de la cotización aprobada, el cobro se concilia solo y el contador entra a ver todo sin pedir planillas.</p><ul><li>Facturas, pagos y saldos sincronizados</li><li>Impuestos y reportes listos para cerrar el mes</li></ul></article>
+      <article class="card"><div class="icon" style="background:var(--violet-soft);color:var(--violet)">IA</div><h3>Vendedor IA 24/7</h3><p>Responde en segundos por WhatsApp y web, califica, agenda la visita y deja todo anotado en el CRM. A las 3 de la mañana también.</p><ul><li>Responde con los precios y reglas de la empresa</li><li>Deriva a un humano cuando hace falta criterio</li></ul></article>
+      <article class="card"><div class="icon" style="background:var(--violet-soft);color:var(--violet)">AI</div><h3>Asistente IA interno</h3><p>El equipo le pregunta en lenguaje normal: cuánto debemos, qué proyecto viene atrasado, qué falta comprar. Responde buscando en todo el cerebro.</p><ul><li>Resúmenes diarios para el dueño</li><li>Alertas antes de que un problema explote</li></ul></article>
+      <article class="card"><div class="icon" style="background:var(--amber-soft);color:var(--amber)">RH</div><h3>Personas, nómina y tablero</h3><p>Altas, horas, licencias y sueldos conectados con contabilidad. Y arriba de todo, un tablero donde el dueño ve ventas, caja y proyectos en una pantalla.</p><ul><li>Nómina que alimenta a QuickBooks</li><li>Indicadores que se actualizan solos</li></ul></article>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="tablero">
+    <div class="sec-head"><div><h2>Lo que ve el dueño a la mañana</h2><p>Tablero de ejemplo de Vertex Build Co. con datos ficticios, tal como se vería al abrir el teléfono antes de la primera reunión.</p></div></div>
+    <div class="dash">
+      <div class="dash-top"><h3 style="font-size:20px">Vertex Build Co. · Hoy</h3><span class="pill" style="background:#123a36;color:#7ee8d8">Todo sincronizado · hace 4 min</span></div>
+      <div class="dash-grid">
+        <div class="dash-kpi"><b>$184,200</b><span>Ventas del mes · ejemplo</span></div>
+        <div class="dash-kpi"><b>37</b><span>Oportunidades abiertas</span></div>
+        <div class="dash-kpi"><b>$42,850</b><span>Por cobrar esta semana</span></div>
+        <div class="dash-kpi"><b>9</b><span>Proyectos en curso</span></div>
+      </div>
+      <div class="dash-cols">
+        <div class="dash-box"><h4>Pipeline comercial</h4>
+          <div class="bar-row"><span>Nuevos</span><div class="bar"><i style="width:82%;background:#2dd4bf"></i></div><b>14</b></div>
+          <div class="bar-row"><span>Cotizando</span><div class="bar"><i style="width:58%;background:#60a5fa"></i></div><b>10</b></div>
+          <div class="bar-row"><span>Negociando</span><div class="bar"><i style="width:38%;background:#fbbf24"></i></div><b>7</b></div>
+          <div class="bar-row"><span>Por cerrar</span><div class="bar"><i style="width:24%;background:#a78bfa"></i></div><b>6</b></div>
+          <p style="font-size:12px;color:#aebfd1;margin-top:10px">El Agente IA cargó 5 de los 14 leads nuevos de hoy y agendó 3 visitas sin intervención humana.</p>
+        </div>
+        <div class="dash-box"><h4>Alertas del asistente IA</h4>
+          <div class="task"><span>Factura 1042 vence mañana, cliente Torres</span><span class="pill" style="background:#3d2f0a;color:#fcd34d">Cobrar</span></div>
+          <div class="task"><span>Stock de perfiles bajo para el Proyecto 8</span><span class="pill" style="background:#3d1e22;color:#fda4af">Comprar</span></div>
+          <div class="task"><span>Proyecto 5 lleva 2 días de atraso</span><span class="pill" style="background:#1a2f66;color:#93c5fd">Revisar</span></div>
+          <div class="task"><span>Cierre del mes listo para el contador</span><span class="pill" style="background:#143627;color:#86efac">Listo</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section>
+    <div class="sec-head"><div><h2>Antes y después</h2><p>La diferencia no es tener más programas. Es que los programas se hablen.</p></div></div>
+    <div class="compare">
+      <article class="card bad"><h3>Empresa fragmentada</h3><ul><li>Leads en WhatsApps personales que se pierden</li><li>Cotización en Word, factura en otro lado, cobro en la cabeza del dueño</li><li>Stock que nadie sabe si alcanza</li><li>Cierre de mes: una semana juntando papeles</li><li>Si se va una persona, se va la información</li></ul></article>
+      <article class="card good"><h3>Empresa con Segundo Cerebro</h3><ul><li>Cada consulta entra al CRM y tiene seguimiento automático</li><li>Cotización, factura y cobro son el mismo dato en tres momentos</li><li>El stock se descuenta solo y avisa antes de quedarse corto</li><li>El contador ve todo en QuickBooks, en vivo</li><li>El conocimiento queda en la empresa, no en una persona</li></ul></article>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="plan">
+    <div class="sec-head"><div><h2>Cómo se arma, paso a paso</h2><p>Así se lo presentás a cualquier dueño: sin humo, en fases, con la empresa funcionando desde la primera semana.</p></div></div>
+    <div class="timeline">
+      <div class="phase"><span>Fase 1 · Semana 1</span><h3>Mapa y orden</h3><p>Relevamos cómo trabaja hoy la empresa y ordenamos clientes, productos, precios y procesos en una sola base.</p></div>
+      <div class="phase"><span>Fase 2 · Semanas 2 y 3</span><h3>ERP + CRM + QuickBooks</h3><p>Conectamos operación, ventas y contabilidad. Las facturas y los cobros empiezan a viajar solos.</p></div>
+      <div class="phase"><span>Fase 3 · Semana 4</span><h3>Agentes de IA</h3><p>Prende el vendedor 24/7 y el asistente interno, entrenados con las reglas y precios de esa empresa.</p></div>
+      <div class="phase"><span>Fase 4 · En adelante</span><h3>Tablero y mejora</h3><p>El dueño mira su tablero cada mañana y el cerebro aprende: cada venta, proyecto y cobro lo hace más preciso.</p></div>
+    </div>
+  </section>
+
+  <!-- SCRIPT -->
+  <section>
+    <div class="script">
+      <div><h2 style="font-size:26px;margin-bottom:10px">Guion de 60 segundos</h2><p style="color:var(--muted);font-size:14px">Para decirlo en voz alta mientras mostrás el mapa. Corto, sin tecnicismos.</p></div>
+      <div>
+        <blockquote>“Imaginate que tu empresa tiene un segundo cerebro. Todo lo que hoy está repartido entre WhatsApps, planillas y la cabeza de cada empleado queda conectado en un solo lugar. Un cliente escribe, la inteligencia artificial lo atiende al instante y lo deja en el CRM. Tu vendedor cotiza desde el ERP, la factura sale sola a QuickBooks, el proyecto arranca con el material reservado y vos ves todo, ventas, caja y atrasos, en una sola pantalla. No es un programa más: es tu empresa entera pensando junta.”</blockquote>
+        <ol style="margin-top:16px"><li>Abrí en el mapa y tocá el ERP, después el CRM y después QuickBooks.</li><li>Pasá al flujo del cliente y recorré los 7 pasos en orden.</li><li>Cerrá en el tablero: es la foto que el dueño va a mirar todos los días.</li></ol>
+      </div>
+    </div>
+  </section>
+  <footer>Presentación de demostración con una empresa ficticia. Sin datos de clientes reales. Los montos y nombres son ejemplos para ilustrar el funcionamiento.</footer>
+</main>
+
+<script>
+var AREAS=[
+{id:"erp",name:"ERP Central",color:"#0c1e33",hubDesc:"El sistema nervioso de la operación. Clientes, productos, precios, órdenes, proyectos e inventario viven acá, una sola vez, y todo lo demás se alimenta de esta base.",links:["Ventas y CRM","Contabilidad y QuickBooks","Dirección y Tablero"],items:[
+["Base única de clientes","sistema","Cada cliente existe una sola vez: datos, historial, saldos y documentos en una ficha que usan todas las áreas. Nadie duplica, nadie trabaja con la versión vieja.","Ventas y CRM|QuickBooks Online"],
+["Catálogo y precios","sistema","Productos, servicios y listas de precios con vigencia. Si un precio cambia, cambia en la cotización, en la factura y en la tienda al mismo tiempo.","Cotizador rápido|Facturación automática"],
+["Órdenes de venta","proceso","Cada venta aprobada se convierte en orden: reserva el stock, avisa a depósito y dispara la facturación sin que nadie la cargue de nuevo.","Control de stock en vivo|Facturación automática"],
+["Órdenes de trabajo","proceso","Lo vendido se transforma en trabajo asignado: qué hay que hacer, quién lo hace y para cuándo, visible para toda la operación.","Tablero de proyectos"],
+["Usuarios y permisos","sistema","Cada persona ve solo lo que necesita: el vendedor no ve sueldos, el contador no edita precios. Todo queda registrado.","Registro de auditoría"],
+["Registro de auditoría","sistema","Quién cambió qué y cuándo, en cada módulo. Si un número no cierra, el cambio se encuentra en segundos.","Usuarios y permisos"],
+["Respaldos automáticos","sistema","Copia de seguridad diaria de toda la base, con recuperación en minutos. La empresa nunca pierde su historia."],
+["API e integraciones","sistema","La puerta por donde se conectan las herramientas nuevas: bancos, tiendas, logística y cualquier sistema futuro.","QuickBooks Online"],
+["Administrador del sistema","persona","La persona que cuida el cerebro: altas de usuarios, permisos, respaldos y que todo siga conectado.","Soporte interno IA"],
+["Soporte interno IA","agente","El equipo le pregunta por chat cómo se hace cada cosa en el sistema y responde con el manual interno. Frena los tickets tontos antes de que lleguen.","Administrador del sistema"]
+]},
+{id:"ventas",name:"Ventas y CRM",color:"#1e4fd8",hubDesc:"Donde vive cada oportunidad. Ningún interesado queda suelto en un chat: entra, se le asigna un responsable y avanza por un pipeline visible para todo el equipo. Adentro ya corren seis workflows armados paso a paso: entrada de lead nuevo, seguimiento sin respuesta, cotización enviada, visita agendada, venta ganada y postventa con reactivación. Tocá cada workflow y mirá su disparador, sus pasos y lo que automatiza.",links:["ERP Central","Agentes IA","Marketing"],items:[
+["Pipeline comercial","sistema","Todas las oportunidades en columnas visibles: nuevo, cotizando, negociando y cerrado. El dueño ve el pipeline completo de un vistazo.","Tablero del dueño"],
+["Cotizador rápido","sistema","Cotiza en minutos con precios y stock reales del ERP. El margen se calcula solo y la cotización sale con la imagen de la empresa.","Catálogo y precios"],
+["Agenda de visitas","sistema","Las visitas se agendan en el calendario del vendedor con dirección, historial y recordatorio automático al cliente.","Agendador IA"],
+["Historial del cliente","sistema","Cada llamado, mensaje, cotización y pago del cliente en una línea de tiempo. Cualquiera del equipo atiende sabiendo todo.","Base única de clientes"],
+["Pronóstico de ventas","sistema","Proyecta el cierre del mes según el pipeline y el ritmo histórico. Avisa a mitad de mes si el número no llega.","Analista de datos IA"],
+["Comisiones automáticas","proceso","Las comisiones se calculan solas sobre ventas cobradas, sin planillas ni discusiones a fin de mes.","Nómina automática"],
+["Gerente comercial","persona","Lidera al equipo de ventas, revisa el pipeline cada mañana y destraba las negociaciones grandes.","Pronóstico de ventas"],
+["Vendedor senior","persona","Cierra las cuentas importantes y atiende a los clientes que piden trato personal.","Cotizador rápido"],
+["Vendedor de calle","persona","Visita clientes y obras, carga todo desde el teléfono y el CRM le arma la ruta del día.","Agenda de visitas"],
+["Setter de citas","persona","Confirma y reagenda visitas, recupera a los que no se presentaron y mantiene la agenda llena.","Agendador IA"],
+["Seguimiento automático","agente","Si una oportunidad queda 48 horas sin movimiento, le escribe al cliente y avisa al vendedor. Ningún lead se enfría en silencio.","Pipeline comercial"],
+["Recuperador de leads fríos","agente","Reactiva contactos viejos con mensajes personalizados según lo que cotizaron en su momento. Vende mientras el equipo duerme.","Historial del cliente"],
+["Workflow: Entrada de lead nuevo","proceso","Se dispara en el segundo en que entra un lead por WhatsApp, la web, un anuncio de Meta o un referido. Pasos: crea la ficha del cliente controlando que no exista ya, etiqueta el origen, lo califica con un puntaje, lo asigna al vendedor que corresponde por zona y producto, y le manda el mensaje de bienvenida en menos de un minuto. Automatiza la carga manual, la asignación y el primer contacto. Resultado: ningún lead queda esperando en un chat personal y la primera respuesta baja de horas a segundos.","Pipeline comercial|Calificador de leads IA"],
+["Workflow: Seguimiento sin respuesta","proceso","Se dispara cuando una oportunidad queda sin respuesta del cliente. Pasos: a las 24 horas manda un mensaje corto de seguimiento, a las 72 horas ofrece un horario concreto de visita, a los 7 días hace el último intento con un dato de valor y, si no hay respuesta, mueve la oportunidad a reactivación y le avisa al vendedor. Automatiza la persecución comercial que antes dependía de la memoria de cada vendedor. Resultado: se recuperan conversaciones que antes se enfriaban en silencio y se perdían.","Seguimiento automático|Pipeline comercial"],
+["Workflow: Cotización enviada","proceso","Se dispara cuando el vendedor manda una cotización desde el ERP. Pasos: le crea la tarea de seguimiento al vendedor, le llega al cliente por WhatsApp y mail con el link de la cotización, registra si la abrió y cuándo, a las 48 horas sin respuesta manda un recordatorio y, si el monto supera el piso definido por la empresa, le avisa al gerente comercial antes del vencimiento. Automatiza el control de cada presupuesto que sale. Resultado: ninguna cotización queda flotando sin seguimiento y las cotizaciones grandes se ven en tiempo real.","Cotizador rápido|Gerente comercial"],
+["Workflow: Visita agendada","proceso","Se dispara cuando se agenda una visita o una medición. Pasos: bloquea el horario en la agenda del vendedor con la dirección y el historial adjuntos, manda la confirmación al cliente, le recuerda 24 horas antes y otra vez 1 hora antes, y si el cliente cancela, le ofrece tres horarios nuevos en el mismo mensaje y libera el turno. Al terminar la visita, le pide al vendedor que cargue el resultado en el momento. Automatiza confirmaciones, recordatorios y reagendas. Resultado: caen los plantones y la agenda queda siempre llena y ordenada.","Agenda de visitas|Agendador IA"],
+["Workflow: Venta ganada","proceso","Se dispara cuando una oportunidad se marca como ganada en el pipeline. Pasos: crea el proyecto en el ERP con sus tareas y fechas, reserva el material en inventario, genera la factura en QuickBooks con el link de pago, avisa al equipo de operaciones y le manda al cliente el mensaje de bienvenida con los próximos pasos. Automatiza el pase de ventas a operaciones y a contabilidad, que antes eran tres cargas manuales del mismo dato. Resultado: el trabajo arranca el mismo día del cierre, sin errores de tipeo y sin que nadie persiga papeles.","Órdenes de venta|Facturación automática|Tablero de proyectos"],
+["Workflow: Postventa y reactivación","proceso","Se dispara cuando un proyecto se entrega, y además corre todos los meses sobre la base de clientes y leads viejos. Pasos: a los 7 días de la entrega manda la encuesta de satisfacción, si la nota es alta pide la reseña en Google y activa el programa de referidos, a los 90 días ofrece el mantenimiento o la próxima etapa, y cada mes reactiva leads fríos con un mensaje personalizado según lo que habían cotizado. Automatiza la postventa y la minería de la base propia. Resultado: la empresa vuelve a vender sin pagar publicidad, sobre clientes que ya confiaron una vez.","Recuperador de leads fríos|Historial del cliente|Encuestas de satisfacción"]
+]},
+{id:"agentes",name:"Agentes IA",color:"#6d3bd1",hubDesc:"El ejército que trabaja las 24 horas. Cada agente tiene un rol claro, lee el mismo cerebro que todos y deja todo lo que hace registrado en el sistema.",links:["Ventas y CRM","ERP Central","Atención al Cliente"],items:[
+["Vendedor IA de WhatsApp","agente","Atiende el WhatsApp de la empresa en segundos, a cualquier hora. Responde precios, califica al interesado y agenda la visita.","Pipeline comercial"],
+["Vendedor IA de la web","agente","El chat del sitio atiende igual que el de WhatsApp y deja cada conversación cargada en el CRM.","Pipeline comercial"],
+["Calificador de leads IA","agente","Pregunta presupuesto, zona, urgencia y tipo de trabajo. Puntúa cada lead y lo deriva al vendedor correcto.","Vendedor IA de WhatsApp"],
+["Agendador IA","agente","Cruza la agenda de los vendedores, ofrece horarios reales y confirma con recordatorios. Cero doble reserva.","Agenda de visitas"],
+["Cobrador IA","agente","Avisa antes del vencimiento, el día del vencimiento y después, con el tono que la empresa define. Cobra sin quemar la relación.","Cobranzas y mora"],
+["Asistente del dueño IA","agente","El dueño le pregunta en lenguaje normal y responde buscando en todo el cerebro: ventas, caja, stock y atrasos.","Tablero del dueño"],
+["Analista de datos IA","agente","Detecta patrones que nadie ve: qué producto deja más margen, qué vendedor convierte más, qué campaña rinde de verdad.","Pronóstico de ventas"],
+["Redactor de contenido IA","agente","Escribe posteos, respuestas y descripciones con la voz de la marca y los deja listos para aprobar.","Generador de contenido IA"],
+["Reclutador IA","agente","Publica avisos, filtra currículums y hace la primera entrevista por chat. RRHH recibe solo finalistas.","Entrevistador IA inicial"],
+["Soporte al cliente IA","agente","Responde las preguntas frecuentes de los clientes con datos reales de su cuenta: saldos, estados y fechas.","Mesa de ayuda"],
+["Auditor de precios IA","agente","Compara precios de compra y de venta contra el mercado y avisa cuando un margen queda por debajo del piso.","Historial de precios"],
+["Transcriptor de llamadas IA","agente","Graba, transcribe y resume las llamadas comerciales. Lo importante queda escrito en la ficha del cliente.","Historial del cliente"],
+["Traductor IA","agente","Atiende y traduce en inglés, español y portugués dentro de la misma conversación, sin que el cliente note el cambio.","Vendedor IA de WhatsApp"]
+]},
+{id:"inventario",name:"Inventario",color:"#0a7a6e",hubDesc:"Stock real, no stock supuesto. Cada venta descuenta, cada compra suma y cada proyecto reserva su material antes de arrancar. Tocá los puntos y mirá quién maneja cada parte.",links:["ERP Central","Compras","Proyectos y Operaciones"],items:[
+["Control de stock en vivo","sistema","Cada venta descuenta, cada compra suma y cada proyecto reserva. El stock que se ve es el stock que hay.","Órdenes de venta"],
+["Jefe de depósito","persona","Responsable del depósito: recepción, orden, despachos y que el stock del sistema coincida con el físico.","Control de stock en vivo"],
+["Almacenero turno mañana","persona","Prepara los pedidos del día, recibe la mercadería y carga cada movimiento con el lector de códigos.","Despacho y picking"],
+["Almacenero turno tarde","persona","Cierra los despachos, repone ubicaciones y deja el depósito listo para la mañana siguiente.","Despacho y picking"],
+["Recepción de mercadería","proceso","Toda compra que entra se controla contra su orden: cantidades, estado y precio. Lo que no coincide, no entra.","Órdenes de compra"],
+["Despacho y picking","proceso","Las listas de preparación salen solas de las órdenes aprobadas, ordenadas por ruta y por urgencia.","Planificador de rutas"],
+["Códigos de barras y etiquetas","sistema","Cada producto y cada bulto con su código. Un escaneo carga el movimiento, sin tipeos ni errores.","Control de stock en vivo"],
+["Punto de reposición","sistema","Cada producto tiene su mínimo. Al tocarlo, avisa a compras antes de que el faltante frene una venta.","Órdenes de compra"],
+["Inventario cíclico","proceso","Conteos chicos todas las semanas en vez de un conteo gigante al año. Las diferencias se corrigen en el momento.","Jefe de depósito"],
+["Depósito central","sistema","El stock principal de la empresa, con ubicaciones por pasillo y estante para encontrar todo en segundos.","Depósito de obra"],
+["Depósito de obra","sistema","El material enviado a cada proyecto queda registrado: lo que fue, lo que se usó y lo que volvió.","Materiales por proyecto"],
+["Control de mermas","proceso","Roturas, vencimientos y pérdidas quedan registradas con su motivo. La merma se mide y baja mes a mes.","Rentabilidad por proyecto"],
+["Alerta de quiebre IA","agente","Predice qué productos se van a acabar según el ritmo de ventas y avisa con días de anticipación.","Punto de reposición"]
+]},
+{id:"compras",name:"Compras",color:"#0891b2",hubDesc:"Las compras nacen de la necesidad real: un proyecto aprobado o un stock que llegó al mínimo. La orden sale con precios de proveedor cargados y entra directo al costo.",links:["Inventario","Contabilidad y QuickBooks","ERP Central"],items:[
+["Órdenes de compra","sistema","Toda compra nace de una necesidad real: un proyecto aprobado o un stock en mínimo. Nada se compra por las dudas.","Punto de reposición"],
+["Jefe de compras","persona","Aprueba las compras grandes, negocia condiciones y cuida el margen de toda la operación.","Órdenes de compra"],
+["Comprador senior","persona","Cotiza, compara y cierra con los proveedores. Conoce los precios históricos de memoria y del sistema.","Comparador de precios"],
+["Asistente de compras","persona","Carga las órdenes, sigue las entregas y persigue remitos y facturas de proveedores hasta cerrar cada compra.","Recepción de mercadería"],
+["Base de proveedores","sistema","Cada proveedor con sus precios, plazos, cumplimiento y contactos. Comprar deja de depender de la memoria de una sola persona.","Comparador de precios"],
+["Comparador de precios","sistema","La misma compra cotizada en varios proveedores, lado a lado, con plazo y forma de pago incluidos.","Base de proveedores"],
+["Negociador IA de precios","agente","Pide cotizaciones por mensaje, junta las respuestas y arma la comparativa lista para que el comprador decida.","Comparador de precios"],
+["Evaluación de proveedores","proceso","Cada entrega suma o resta puntos: precio, plazo y calidad. Los malos proveedores quedan expuestos solos.","Base de proveedores"],
+["Historial de precios","sistema","Cuánto se pagó cada cosa, cuándo y a quién. Nadie paga de más por no acordarse del último precio.","Auditor de precios IA"],
+["Recepción contra orden","proceso","Lo recibido se valida contra lo pedido y lo facturado. Las tres vías tienen que coincidir antes de pagar.","Cuentas por pagar"],
+["Cuentas por pagar","sistema","Lo que la empresa debe, a quién y cuándo vence, conectado con tesorería para pagar sin sorpresas.","QuickBooks Online"],
+["Compras urgentes de obra","proceso","El faltante de obra entra por un carril rápido, con aprobación en el teléfono del jefe de compras.","Jefe de compras"]
+]},
+{id:"contab",name:"Contabilidad y QuickBooks",color:"#16794a",hubDesc:"La contabilidad conectada a la operación real. La factura nace de la venta, el cobro se concilia contra el banco y el contador trabaja sobre datos vivos.",links:["ERP Central","Ventas y CRM","RRHH y Nómina"],items:[
+["QuickBooks Online","sistema","La contabilidad oficial conectada al ERP: lo que se vende, se compra y se paga aparece acá sin volver a cargarse.","API e integraciones"],
+["Facturación automática","sistema","La factura nace de la cotización aprobada, con los impuestos correctos, y llega al cliente con su link de pago.","Órdenes de venta"],
+["Cobranzas y mora","proceso","El circuito completo de cobro: aviso, vencimiento, mora y gestión, con el estado de cada cliente a la vista.","Cobrador IA"],
+["Conciliación bancaria","sistema","Cada movimiento del banco se cruza solo contra facturas y pagos. Lo que no cruza queda marcado para revisar.","QuickBooks Online"],
+["Contador externo","persona","El estudio contable entra a ver todo en vivo, sin pedir planillas ni fotos de comprobantes.","QuickBooks Online"],
+["Auxiliar contable","persona","Carga los comprobantes de gastos, controla retenciones y mantiene los archivos fiscales al día.","Impuestos y presentaciones"],
+["Tesorero y caja","persona","Maneja los pagos y la caja diaria con el flujo proyectado al lado: nunca se paga sin saber cómo queda la semana.","Flujo de caja proyectado"],
+["Impuestos y presentaciones","proceso","Calendario fiscal con alertas y la información ya preparada para cada presentación. Cero multas por olvido.","Contador externo"],
+["Flujo de caja proyectado","sistema","Entradas y salidas de las próximas semanas según ventas, cobros y pagos ya cargados. La caja se ve venir.","Tablero del dueño"],
+["Presupuesto anual","sistema","El presupuesto por área comparado contra lo real, mes a mes. Las desviaciones se ven cuando todavía se pueden corregir.","Analista de datos IA"],
+["Cierre de mes","proceso","Una lista de cierre que se va tachando sola a medida que cada área termina. El mes cierra en días, no en semanas.","Conciliación bancaria"],
+["Recordatorios IA de vencimientos","agente","Avisa a tesorería y al contador antes de cada vencimiento fiscal o bancario, con el monto ya calculado.","Impuestos y presentaciones"]
+]},
+{id:"proyectos",name:"Proyectos y Operaciones",color:"#c2570b",hubDesc:"Cada trabajo vendido se convierte en un proyecto con tareas, responsables, materiales y fechas. El avance se ve sin llamar a nadie.",links:["ERP Central","Inventario","Dirección y Tablero"],items:[
+["Tablero de proyectos","sistema","Todos los trabajos en curso con tareas, responsables y fechas. El avance se ve sin llamar a nadie.","Órdenes de trabajo"],
+["Jefe de operaciones","persona","Coordina proyectos, cuadrillas y materiales. Su pantalla es el tablero y su día se arma solo.","Tablero de proyectos"],
+["Capataz de obra","persona","Lidera cada frente de trabajo, carga avances y fotos desde el teléfono y pide materiales desde la obra.","Fotos y avance de obra"],
+["Cronograma de obra","sistema","El plan de cada proyecto con dependencias: si una tarea se atrasa, se ve qué otras se mueven.","Tablero de proyectos"],
+["Materiales por proyecto","sistema","Cada proyecto consume de su propio presupuesto de materiales. Lo que sobra vuelve al depósito, registrado.","Depósito de obra"],
+["Base de subcontratistas","sistema","Subcontratistas por rubro con precios, trabajos hechos y calificaciones. Asignar deja de ser un llamado a ciegas.","Coordinador de subcontratos"],
+["Coordinador de subcontratos","persona","Contrata, agenda y controla a los subcontratistas de cada proyecto, con sus pagos ligados al avance.","Base de subcontratistas"],
+["Control de calidad","proceso","Listas de verificación por etapa antes de dar por terminado. Lo que no pasa, no se entrega ni se cobra.","Tablero de proyectos"],
+["Seguridad e higiene","proceso","Protocolos, elementos de protección y registros de incidentes por proyecto, siempre auditables.","Responsable de seguridad"],
+["Responsable de seguridad","persona","Recorre las obras, verifica el cumplimiento de los protocolos y capacita a las cuadrillas.","Seguridad e higiene"],
+["Fotos y avance de obra","sistema","El avance se documenta con fotos fechadas que el cliente puede ver. La discusión por el avance desaparece.","Capataz de obra"],
+["Rentabilidad por proyecto","sistema","Vendido contra gastado, en vivo, proyecto por proyecto. Se sabe qué trabajos ganan y cuáles pierden mientras se están haciendo.","Materiales por proyecto"],
+["Postventa y garantías","proceso","Cada reclamo de garantía entra con responsable y plazo. La postventa también tiene su pipeline.","Mesa de ayuda"]
+]},
+{id:"rrhh",name:"RRHH y Nómina",color:"#b7790a",hubDesc:"Altas, contratos, horas y licencias en un solo lugar. La nómina se calcula con esos datos y su costo cae solo en la contabilidad.",links:["Contabilidad y QuickBooks","ERP Central","Proyectos y Operaciones"],items:[
+["Legajos digitales","sistema","Contrato, documentos, datos bancarios y antecedentes de cada persona en un legajo único y ordenado.","Organigrama vivo"],
+["Responsable de RRHH","persona","Cuida a las personas: altas, licencias, clima interno y nómina. Todo el equipo tiene una puerta clara.","Legajos digitales"],
+["Control de horas","sistema","Fichadas por persona y por proyecto. Las horas alimentan la nómina y el costo real de cada trabajo.","Nómina automática"],
+["Licencias y vacaciones","sistema","Pedidos y aprobaciones de licencias con el calendario del equipo a la vista. Nada se pisa sin aviso.","Responsable de RRHH"],
+["Nómina automática","sistema","Los sueldos se calculan desde las horas y los legajos, y el costo cae solo en QuickBooks.","QuickBooks Online"],
+["Reclutamiento","proceso","Cada búsqueda con sus etapas y candidatos. El historial de entrevistas queda en la empresa, no en un mail suelto.","Reclutador IA"],
+["Capacitación","proceso","Cursos y certificaciones por persona con sus vencimientos. El que necesita renovar una habilitación, avisa solo.","Evaluaciones de desempeño"],
+["Evaluaciones de desempeño","proceso","Objetivos y evaluaciones periódicas registradas. Las decisiones de sueldos y ascensos tienen respaldo.","Responsable de RRHH"],
+["Organigrama vivo","sistema","Quién depende de quién y qué hace cada uno, actualizado con cada alta o cambio de rol.","Legajos digitales"],
+["Beneficios y seguros","sistema","Seguros, beneficios y vencimientos de cada empleado administrados en un solo lugar.","Nómina automática"],
+["Entrevistador IA inicial","agente","Hace la primera entrevista por chat a cada candidato y entrega un resumen con puntaje a RRHH.","Reclutador IA"]
+]},
+{id:"marketing",name:"Marketing",color:"#db2777",hubDesc:"Campañas, redes y sitio web conectados al CRM. Por primera vez la empresa sabe qué anuncio trajo qué cliente y cuánto dejó esa venta.",links:["Ventas y CRM","Agentes IA","Dirección y Tablero"],items:[
+["Campañas de Meta Ads","sistema","Facebook e Instagram conectados al CRM: cada peso invertido se sigue hasta la venta que generó.","Origen de cada lead"],
+["Campañas de Google Ads","sistema","Búsquedas y anuncios con el mismo seguimiento: del clic a la cotización y de la cotización al cobro.","Origen de cada lead"],
+["Instagram y TikTok","sistema","Contenido programado, mensajes centralizados y métricas que se cruzan con ventas reales.","Community manager"],
+["Community manager","persona","Responde mensajes y comentarios con el historial del cliente al lado. Ninguna consulta queda sin respuesta.","Soporte al cliente IA"],
+["Diseñador gráfico","persona","Piezas y campañas con la identidad de la empresa, alimentadas por el banco de fotos y trabajos reales.","Redactor de contenido IA"],
+["Sitio web y landings","sistema","El sitio vende y mide: cada formulario entra directo al CRM con su origen etiquetado.","Vendedor IA de la web"],
+["SEO y perfil de Google","sistema","La empresa aparece cuando la buscan: ficha de Google, reseñas pedidas en el momento justo y contenido local.","Sitio web y landings"],
+["Email y WhatsApp masivo","sistema","Campañas a la base propia, segmentadas por historial de compra. Nada de listas compradas.","Base única de clientes"],
+["Analista de campañas","persona","Lee los números cada semana y mueve el presupuesto a lo que vende. Las campañas se juzgan por ventas, no por likes.","Analista de datos IA"],
+["Generador de contenido IA","agente","Propone posteos y copies según el calendario comercial y los deja en borrador para aprobar en un minuto.","Redactor de contenido IA"],
+["Origen de cada lead","sistema","Cada contacto nace etiquetado: anuncio, red social, referido o web. Por primera vez se sabe qué trae clientes de verdad.","Pipeline comercial"]
+]},
+{id:"atencion",name:"Atención al Cliente",color:"#4f46e5",hubDesc:"Ningún cliente queda sin respuesta. Todos los reclamos y consultas viven en una bandeja con responsable y plazo, no en el WhatsApp personal de nadie.",links:["Ventas y CRM","Agentes IA","Proyectos y Operaciones"],items:[
+["Mesa de ayuda","sistema","Todos los reclamos y consultas en una bandeja con responsable y plazo. Nada vive en el teléfono personal de nadie.","Postventa y garantías"],
+["Supervisor de experiencia","persona","Mira la bandeja completa, atiende los casos sensibles y convierte los reclamos en mejoras del proceso.","Mesa de ayuda"],
+["Soporte turno mañana","persona","Atiende consultas y reclamos del primer turno con la ficha completa del cliente en pantalla.","Mesa de ayuda"],
+["Soporte turno tarde","persona","Toma la posta del turno mañana sin perder el hilo: todo quedó escrito en el ticket.","Mesa de ayuda"],
+["Encuestas de satisfacción","sistema","Al cerrar cada trabajo, la encuesta sale sola y el resultado queda en la ficha del cliente y del proyecto.","Supervisor de experiencia"],
+["Gestión de reclamos","proceso","Cada reclamo con su causa raíz registrada. Los reclamos repetidos disparan una revisión del proceso.","Control de calidad"],
+["Programa de referidos","sistema","Los clientes contentos traen clientes: el referido se registra, se agradece y se premia sin planillas.","Encuestas de satisfacción"],
+["Chat de la web","sistema","El mismo cerebro atiende el chat del sitio y deriva a ventas o a soporte según la conversación.","Vendedor IA de la web"],
+["Central de WhatsApp","sistema","Un solo número para todo el equipo. Las conversaciones se asignan y quedan guardadas en la ficha del cliente.","Vendedor IA de WhatsApp"],
+["Respuestas frecuentes IA","agente","Contesta al instante las preguntas de siempre con datos de la empresa y deriva lo complejo a una persona.","Soporte al cliente IA"]
+]},
+{id:"direccion",name:"Dirección y Tablero",color:"#334155",hubDesc:"La foto completa de la empresa en una pantalla: ventas, pipeline, caja, por cobrar, stock crítico y proyectos atrasados. Se actualiza solo, todo el día.",links:["ERP Central","Contabilidad y QuickBooks","Agentes IA"],items:[
+["Tablero del dueño","sistema","Ventas, caja, pipeline, stock crítico y proyectos atrasados en una pantalla que se actualiza sola, todo el día.","Asistente del dueño IA"],
+["Dueño de la empresa","persona","Mira el tablero cada mañana y decide con datos: dónde poner plata, gente y tiempo.","Tablero del dueño"],
+["Gerente general","persona","Baja las decisiones del dueño a cada área y sigue los desvíos semana a semana.","Reunión semanal de gestión"],
+["Asistente ejecutiva","persona","Agenda, minutas y seguimiento de los compromisos de la dirección. Lo que se promete en reunión queda con fecha.","Reunión semanal de gestión"],
+["KPIs en vivo","sistema","Los indicadores clave de cada área calculados solos, sin que nadie arme un reporte a mano.","Tablero del dueño"],
+["Alertas inteligentes","agente","Vigila todo el cerebro y avisa solo lo importante: un cobro que no entró, un proyecto que se frena, un stock que se acaba.","Asistente del dueño IA"],
+["Resumen de las 7 AM","agente","Cada mañana el dueño recibe el resumen del día: ventas, cobros, vencimientos y problemas, en dos minutos de lectura.","Tablero del dueño"],
+["Metas y OKRs","sistema","Las metas de la empresa y de cada área, con el avance visible. Todos reman mirando el mismo número.","KPIs en vivo"],
+["Reunión semanal de gestión","proceso","La reunión de los lunes se arma sola con los números de la semana y los compromisos anteriores.","Gerente general"],
+["Reportes automáticos","sistema","Los reportes que antes llevaban horas salen solos y llegan a quien los necesita, cuando los necesita.","KPIs en vivo"]
+]},
+{id:"logistica",name:"Logística y Flota",color:"#65a30d",hubDesc:"Todo lo que se mueve, se ve: rutas, choferes, vehículos y entregas conectados con el depósito y con cada proyecto.",links:["Inventario","Proyectos y Operaciones","ERP Central"],items:[
+["Planificador de rutas","sistema","Arma las rutas de reparto y de visitas por zona y horario. Menos kilómetros, más entregas por día.","Despacho y picking"],
+["Coordinador de logística","persona","Mueve depósitos, choferes y entregas como un tablero de ajedrez, con todo visible en el sistema.","Planificador de rutas"],
+["Chofer de reparto","persona","Entrega con la ruta y los remitos en el teléfono. Confirma cada entrega con foto y firma digital.","Remitos digitales"],
+["Chofer de obra","persona","Lleva materiales a los proyectos contra la orden del capataz y registra lo entregado en el momento.","Materiales por proyecto"],
+["Flota y vehículos","sistema","Cada vehículo con su documentación, servicios y vencimientos. Nada vence sin aviso previo.","Mantenimiento de flota"],
+["GPS en vivo","sistema","La posición de cada vehículo en el mapa del coordinador. Si un cliente pregunta dónde está su pedido, se sabe.","Planificador de rutas"],
+["Mantenimiento de flota","proceso","Servicios programados por kilometraje con alerta previa. El vehículo no se rompe por falta de mantenimiento.","Flota y vehículos"],
+["Control de combustible","sistema","Cargas por vehículo cruzadas contra los kilómetros recorridos. Las diferencias raras saltan solas.","Flota y vehículos"],
+["Entregas programadas","sistema","Cada entrega con fecha, franja horaria y aviso automático al cliente. El cliente espera sabiendo cuándo.","Chofer de reparto"],
+["Remitos digitales","sistema","El remito se firma en el teléfono y queda en la ficha del cliente y del proyecto. Papel, nunca más.","Chofer de reparto"]
+]}
+];
+var FLOW=[
+ {t:"Escribe el cliente",s:"WhatsApp, 9:42 PM",who:"Vendedor IA 24/7",d:"Un interesado escribe fuera de horario. El agente responde en segundos, pregunta presupuesto, zona y urgencia, y ofrece horarios de visita. La conversación completa queda guardada."},
+ {t:"Entra al CRM",s:"Lead calificado",who:"CRM Comercial",d:"El lead nace en el CRM con origen, datos y puntaje de calificación. Se le asigna un vendedor y queda programado el seguimiento. Nada depende de que alguien se acuerde."},
+ {t:"Visita y medición",s:"Agenda automática",who:"Equipo de Ventas",d:"La visita se agenda sola en el calendario del vendedor, con la dirección y el historial de la conversación adjuntos. El cliente recibe confirmación y recordatorio."},
+ {t:"Cotización en el ERP",s:"Precios y stock reales",who:"ERP Central",d:"El vendedor arma la cotización con precios vigentes y stock disponible. El margen se calcula en el momento. El cliente la recibe y la aprueba desde el teléfono."},
+ {t:"Factura en QuickBooks",s:"Sin tipear de nuevo",who:"QuickBooks",d:"Al aprobarse, la factura se genera sola en QuickBooks con los mismos datos de la cotización. El cliente paga con un link y el cobro se concilia contra el banco."},
+ {t:"Arranca el proyecto",s:"Material reservado",who:"Proyectos e Inventario",d:"El trabajo se convierte en proyecto: tareas, responsables y fechas. El material queda reservado en inventario y, si falta algo, nace la orden de compra."},
+ {t:"El dueño lo ve todo",s:"Tablero en vivo",who:"Tablero del Dueño",d:"Venta, cobro, proyecto y margen aparecen en el tablero. El asistente IA resume el día a la mañana siguiente y avisa si algo se desvía."}
+];
+var KINDLBL={persona:"Persona del equipo",agente:"Agente de IA",sistema:"Sistema",proceso:"Proceso automático"};
+var ROLELBL={persona:"Persona del equipo, con nombre y rol propio dentro de su área",agente:"Agente de IA: trabaja 24/7 y deja todo registrado en el sistema",sistema:"Sistema conectado al ERP, se actualiza en vivo",proceso:"Proceso que corre solo, sin que nadie lo cargue a mano"};
+var nodes=[], byName={};
+function addNode(o){ o.id="n"+nodes.length; nodes.push(o); byName[o.name]=o; return o; }
+var CX=580, CY=440, GOLD=2.399963;
+AREAS.forEach(function(a){ a.hub=addNode({name:a.name, area:a.name, color:a.color, kind:"area", desc:a.hubDesc, links:a.links||[]}); });
+var otherAreas=AREAS.filter(function(a){return a.id!=="erp";});
+otherAreas.forEach(function(a,i){ var ang=-Math.PI/2 + i*(Math.PI*2/otherAreas.length); a.hx=CX+Math.cos(ang)*382; a.hy=CY+Math.sin(ang)*294; });
+AREAS[0].hx=CX; AREAS[0].hy=CY;
+AREAS.forEach(function(a,ai){
+  a.hub.x=a.hx; a.hub.y=a.hy;
+  a.items.forEach(function(it,i){
+    var isErp=a.id==="erp";
+    var rad=isErp ? 86+22*Math.sqrt(i) : 27+17*Math.sqrt(i);
+    var ang=i*GOLD + ai*1.7 + (isErp?0.4:0);
+    addNode({name:it[0], kind:it[1], desc:it[2], connects:(it[3]?it[3].split("|"):[]), area:a.name, color:a.color, x:Math.round(a.hx+Math.cos(ang)*rad), y:Math.round(a.hy+Math.sin(ang)*rad)});
+  });
+});
+var svg=document.getElementById("cloudSvg"), detail=document.getElementById("detail");
+var activeArea=null, selectedId=null;
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function findNode(id){ for(var i=0;i<nodes.length;i++){ if(nodes[i].id===id) return nodes[i]; } return null; }
+function shape(n){
+  if(n.kind==="area"){
+    if(n.area==="ERP Central"){
+      return '<circle cx="'+n.x+'" cy="'+n.y+'" r="44" fill="'+n.color+'" stroke="var(--surface)" stroke-width="3"/>'
+      +'<text x="'+n.x+'" y="'+(n.y-1)+'" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800" font-family="Sora, sans-serif">ERP</text>'
+      +'<text x="'+n.x+'" y="'+(n.y+16)+'" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700" letter-spacing="2">CENTRO</text>';
+    }
+    return '<circle cx="'+n.x+'" cy="'+n.y+'" r="17" fill="'+n.color+'" stroke="var(--surface)" stroke-width="2.5"/>';
+  }
+  if(n.kind==="persona") return '<circle cx="'+n.x+'" cy="'+n.y+'" r="8.5" fill="'+n.color+'" stroke="var(--surface)" stroke-width="2.2"/>';
+  if(n.kind==="agente") return '<rect x="'+(n.x-7.5)+'" y="'+(n.y-7.5)+'" width="15" height="15" rx="2.5" transform="rotate(45 '+n.x+' '+n.y+')" fill="'+n.color+'" stroke="var(--surface)" stroke-width="1.6"/>';
+  if(n.kind==="proceso") return '<circle cx="'+n.x+'" cy="'+n.y+'" r="6" fill="'+n.color+'" opacity="0.6"/>';
+  return '<circle cx="'+n.x+'" cy="'+n.y+'" r="7.5" fill="'+n.color+'"/>';
+}
+function hubLabel(n){
+  var words=n.name.split(" "), lines=[], cur="";
+  words.forEach(function(w){ var t=cur?cur+" "+w:w; if(t.length>15 && cur){ lines.push(cur); cur=w; } else cur=t; });
+  if(cur) lines.push(cur);
+  var out="";
+  lines.forEach(function(L,i){ out+='<text class="hlabel" x="'+n.x+'" y="'+(n.y+37+i*17)+'" text-anchor="middle">'+esc(L)+"</text>"; });
+  return out;
+}
+function nodeR(n){
+  if(n.kind==="area") return n.area==="ERP Central"?44:17;
+  if(n.kind==="persona") return 8.5;
+  if(n.kind==="agente") return 10.5;
+  if(n.kind==="proceso") return 6;
+  return 7.5;
+}
+function edgeLine(a,b,color,w,op){
+  /* Every edge is computed from the exact stored centers (a.x,a.y) and (b.x,b.y),
+     the same coordinates the node shapes are drawn with. The visible segment is
+     trimmed along that center-to-center direction to each node's radius, so the
+     line always lands exactly on the point it connects, never beside it. */
+  var dx=b.x-a.x, dy=b.y-a.y, d=Math.sqrt(dx*dx+dy*dy);
+  if(!d) return "";
+  var ux=dx/d, uy=dy/d;
+  var sx=a.x+ux*(nodeR(a)+0.5), sy=a.y+uy*(nodeR(a)+0.5);
+  var ex=b.x-ux*(nodeR(b)+0.5), ey=b.y-uy*(nodeR(b)+0.5);
+  if((ex-sx)*ux+(ey-sy)*uy<0){ sx=a.x; sy=a.y; ex=b.x; ey=b.y; }
+  return '<line x1="'+sx.toFixed(1)+'" y1="'+sy.toFixed(1)+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+color+'" stroke-width="'+w+'" stroke-opacity="'+op+'" stroke-linecap="round"/>';
+}
+function render(){
+  var html="";
+  var erpHub=AREAS[0].hub;
+  AREAS.forEach(function(a){ if(a.id!=="erp"){ html+=edgeLine(erpHub,a.hub,a.color,1.6,((activeArea && a.name!==activeArea)?0.08:0.4)); } });
+  nodes.forEach(function(n){
+    if(n.kind==="area") return;
+    var hub=byName[n.area];
+    var dim=activeArea && n.area!==activeArea;
+    html+=edgeLine(n,hub,n.color,1,(dim?0.04:0.28));
+  });
+  var sel=findNode(selectedId);
+  if(sel){
+    var targets=[];
+    if(sel.kind==="area"){ (sel.links||[]).forEach(function(nm){ if(byName[nm]) targets.push(byName[nm]); }); }
+    else { targets.push(byName[sel.area]); (sel.connects||[]).forEach(function(nm){ if(byName[nm]) targets.push(byName[nm]); }); }
+    targets.forEach(function(t){ if(t.id!==sel.id) html+=edgeLine(sel,t,sel.color,2.4,0.85); });
+  }
+  nodes.forEach(function(n){
+    var dim=activeArea && n.area!==activeArea;
+    var op=dim?0.13:1;
+    html+='<g data-nid="'+n.id+'" opacity="'+op+'">';
+    if(sel && sel.id===n.id) html+='<circle cx="'+n.x+'" cy="'+n.y+'" r="'+(n.kind==="area"?(n.area==="ERP Central"?52:27):14)+'" fill="none" stroke="'+n.color+'" stroke-width="2.2"/>';
+    html+=shape(n);
+    html+='<circle cx="'+n.x+'" cy="'+n.y+'" r="'+(n.kind==="area"?27:18)+'" fill="rgba(0,0,0,0)"/>';
+    html+="</g>";
+  });
+  /* Labels are drawn in a final pass, on top of every node and line, so no point
+     or edge can cover a label or make a connection look like it lands beside it. */
+  nodes.forEach(function(n){
+    var dim=activeArea && n.area!==activeArea;
+    if(dim) return;
+    if(n.kind==="area" && n.area!=="ERP Central") html+='<g data-nid="'+n.id+'">'+hubLabel(n)+"</g>";
+    if(n.kind!=="area" && ((activeArea && n.area===activeArea) || (sel && sel.id===n.id))) html+='<g data-nid="'+n.id+'"><text class="nlabel" x="'+n.x+'" y="'+(n.y-16)+'" text-anchor="middle">'+esc(n.name)+"</text></g>";
+  });
+  svg.innerHTML=html;
+}
+function chipBtn(name){ return '<button class="chip chipbtn" data-go="'+esc(name)+'">'+esc(name)+"</button>"; }
+function renderDetail(n){
+  var html="";
+  if(n.kind==="area"){
+    var items=nodes.filter(function(x){ return x.kind!=="area" && x.area===n.name; });
+    var c={persona:0,agente:0,sistema:0,proceso:0};
+    items.forEach(function(x){ c[x.kind]++; });
+    var parts=[];
+    if(c.persona) parts.push(c.persona+" personas");
+    if(c.agente) parts.push(c.agente+" agentes IA");
+    if(c.sistema) parts.push(c.sistema+" sistemas");
+    if(c.proceso) parts.push(c.proceso+" procesos");
+    html+='<span class="detail-badge" style="background:var(--surface2);color:'+n.color+'">Área de la empresa</span>'
+      +"<h3>"+esc(n.name)+"</h3><p>"+esc(n.desc)+"</p>"
+      +'<p class="roleline">Tocá cualquier punto del área y mirá quién lo maneja y con qué se conecta.</p>'
+      +'<div><p style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:8px">Los puntos de esta área</p><div class="chips">'
+      +items.map(function(x){ return chipBtn(x.name); }).join("")+"</div></div>"
+      +'<div class="metric"><b>'+items.length+" puntos</b><span>"+parts.join(" · ")+"</span></div>"
+      +'<div><p style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:8px">Se conecta con</p><div class="chips">'
+      +(n.links||[]).map(chipBtn).join("")+"</div></div>";
+  } else {
+    var names=[n.area].concat(n.connects||[]).filter(function(nm,i,arr){ return byName[nm] && arr.indexOf(nm)===i; });
+    html+='<span class="detail-badge" style="background:var(--surface2);color:'+n.color+'">'+esc(n.area)+"</span>"
+      +"<h3>"+esc(n.name)+"</h3>"
+      +'<p class="roleline">'+esc(KINDLBL[n.kind])+" · "+esc(ROLELBL[n.kind])+"</p>"
+      +"<p>"+esc(n.desc)+"</p>"
+      +'<div><p style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:8px">Se conecta con</p><div class="chips">'
+      +names.map(chipBtn).join("")+"</div></div>"
+      +'<div class="metric"><b>'+esc(KINDLBL[n.kind])+'</b><span>Dentro del área de '+esc(n.area)+", conectado al ERP Central</span></div>";
+  }
+  detail.innerHTML=html;
+}
+function selectNode(id){
+  var n=findNode(id); if(!n) return;
+  if(activeArea && n.area!==activeArea) setFilter(null,true);
+  selectedId=id; render(); renderDetail(n);
+}
+svg.addEventListener("click",function(e){
+  var g=e.target && e.target.closest ? e.target.closest("[data-nid]") : null;
+  if(g) selectNode(g.getAttribute("data-nid"));
+});
+document.addEventListener("click",function(e){
+  var t=e.target && e.target.closest ? e.target.closest("[data-go]") : null;
+  if(t){ var n=byName[t.getAttribute("data-go")]; if(n){ selectNode(n.id); var qr=document.getElementById("qres"); if(qr) qr.style.display="none"; } }
+});
+var filtersEl=document.getElementById("filters");
+function buildFilters(){
+  var html='<button class="fchip" data-f="">Todo el cerebro</button>';
+  AREAS.forEach(function(a){ html+='<button class="fchip" data-f="'+esc(a.name)+'"><span class="qdot" style="background:'+a.color+'"></span>'+esc(a.name)+"</button>"; });
+  filtersEl.innerHTML=html;
+  filtersEl.querySelectorAll(".fchip").forEach(function(b){
+    b.addEventListener("click",function(){ setFilter(b.getAttribute("data-f")||null); });
+  });
+  paintFilters();
+}
+function paintFilters(){
+  filtersEl.querySelectorAll(".fchip").forEach(function(b){
+    var f=b.getAttribute("data-f")||null;
+    var on=(f===activeArea) || (!f && !activeArea);
+    b.classList.toggle("on",on);
+    if(on && f){ b.style.background=byName[f].color; } else if(on){ b.style.background="var(--navy)"; } else { b.style.background=""; }
+  });
+}
+function setFilter(name,keepSel){
+  activeArea=name; paintFilters();
+  if(name){ var h=byName[name]; selectedId=h.id;
+    VB={x:Math.max(0,Math.min(1160-380,h.x-190)), y:Math.max(0,Math.min(880-340,h.y-170)), w:380, h:340}; applyVB();
+    render(); renderDetail(h);
+  }
+  else { VB={x:0,y:0,w:1160,h:880}; applyVB(); render(); }
+}
+buildFilters();
+var q=document.getElementById("q"), qres=document.getElementById("qres");
+q.addEventListener("input",function(){
+  var v=q.value.trim().toLowerCase();
+  if(v.length<2){ qres.style.display="none"; qres.innerHTML=""; return; }
+  var m=nodes.filter(function(n){ return n.name.toLowerCase().indexOf(v)>=0; }).slice(0,8);
+  if(!m.length){ qres.innerHTML='<div style="padding:11px 14px;font-size:13px;color:var(--muted)">Sin resultados para esa búsqueda.</div>'; }
+  else { qres.innerHTML=m.map(function(n){ return '<button data-go="'+esc(n.name)+'"><span class="qdot" style="background:'+n.color+'"></span>'+esc(n.name)+"<small>"+esc(n.kind==="area"?"Área":n.area)+"</small></button>"; }).join(""); }
+  qres.style.display="block";
+});
+document.addEventListener("click",function(e){ if(!e.target.closest || !e.target.closest(".searchbox")) qres.style.display="none"; });
+var VB={x:0,y:0,w:1160,h:880};
+function applyVB(){ svg.setAttribute("viewBox",VB.x+" "+VB.y+" "+VB.w+" "+VB.h); }
+function zoom(f){
+  var cxp=VB.x+VB.w/2, cyp=VB.y+VB.h/2;
+  var nw=Math.min(1160,Math.max(300,VB.w*f)), nh=nw*880/1160;
+  VB.x=cxp-nw/2; VB.y=cyp-nh/2; VB.w=nw; VB.h=nh; applyVB();
+}
+document.getElementById("zin").addEventListener("click",function(){ zoom(0.72); });
+document.getElementById("zout").addEventListener("click",function(){ zoom(1.38); });
+document.getElementById("zreset").addEventListener("click",function(){ VB={x:0,y:0,w:1160,h:880}; applyVB(); });
+(function stats(){
+  var c={persona:0,agente:0,sistema:0,proceso:0};
+  nodes.forEach(function(n){ if(c[n.kind]!==undefined) c[n.kind]++; });
+  document.getElementById("stTotal").textContent=nodes.length;
+  document.getElementById("stAreas").textContent=AREAS.length;
+  document.getElementById("stPeople").textContent=c.persona;
+  document.getElementById("stAgents").textContent=c.agente;
+  document.getElementById("stSys").textContent=(c.sistema+c.proceso);
+  document.getElementById("kpiTotal").textContent=nodes.length;
+  document.getElementById("brainChip").textContent=nodes.length+" puntos · "+AREAS.length+" áreas · tocá para explorar";
+})();
+selectNode(AREAS[0].hub.id);
+var flowWrap=document.getElementById('flowSteps'), flowDetail=document.getElementById('flowDetail');
+FLOW.forEach(function(f,i){
+  var b=document.createElement('button'); b.className='step'+(i===0?' active':''); b.setAttribute('role','tab');
+  b.innerHTML='<span class="step-num">'+(i+1)+'</span><b>'+f.t+'</b><span>'+f.s+'</span>';
+  b.addEventListener('click',function(){ selectFlow(i); });
+  flowWrap.appendChild(b);
+});
+function selectFlow(i){
+  flowWrap.querySelectorAll('.step').forEach(function(e,j){ e.classList.toggle('active', j===i); });
+  var f=FLOW[i];
+  flowDetail.innerHTML='<div class="who">Paso '+(i+1)+' de 7<br>'+f.who+'</div><div><h3>'+f.t+'</h3><p>'+f.d+'</p></div><div class="who">'+f.s+'</div>';
+}
+selectFlow(0);
+</script>
+</body>
+</html>
