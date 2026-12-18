@@ -125,10 +125,10 @@ section{padding:28px 0}
 @media(max-width:520px){.flow{grid-template-columns:1fr}}
 .step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;width:100%}
 .step.active{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
-.step-num{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:10px}
-@media(prefers-color-scheme:dark){.step-num{background:#fff;color:#0c1e33}}
+.step .step-num{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;line-height:1;margin-bottom:10px}
+@media(prefers-color-scheme:dark){.step .step-num{background:#fff;color:#0c1e33}}
 .step b{font-size:14px;display:block;line-height:1.25}
-.step span{font-size:12px;color:var(--muted);display:block;margin-top:5px;line-height:1.4}
+.step .step-sub{font-size:12px;color:var(--muted);display:block;margin-top:5px;line-height:1.4}
 .flow-detail{margin-top:12px;background:var(--navy);color:#fff;border-radius:18px;padding:20px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
 @media(max-width:700px){.flow-detail{grid-template-columns:1fr}}
 .flow-detail h3{font-size:20px}
@@ -539,6 +539,64 @@ AREAS.forEach(function(a,ai){
     addNode({name:it[0], kind:it[1], desc:it[2], connects:(it[3]?it[3].split("|"):[]), area:a.name, color:a.color, x:Math.round(a.hx+Math.cos(ang)*rad), y:Math.round(a.hy+Math.sin(ang)*rad)});
   });
 });
+/* Acomodo final de los puntos: la espiral cruda dejaba puntos pegados entre sí,
+   puntos sobre la banda donde va el nombre de cada área (el nombre se dibuja
+   debajo de su círculo) y puntos casi tocando el centro de otra área. Con esos
+   choques, una línea que llega exacta al centro de su punto se veía caer al
+   costado, tapada por otro punto o por un nombre. Esta pasada separa todo:
+   ningún punto queda a menos de 22 unidades de otro, ninguno entra en la banda
+   del nombre de un área y ninguno se acerca de más a un centro ajeno. */
+function hubLabelLines(name){
+  var words=name.split(" "), lines=[], cur="";
+  words.forEach(function(w){ var t=cur?cur+" "+w:w; if(t.length>15 && cur){ lines.push(cur); cur=w; } else cur=t; });
+  if(cur) lines.push(cur);
+  return lines.length;
+}
+(function declutter(){
+  var items=nodes.filter(function(n){ return n.kind!=="area"; });
+  var hubs=AREAS.map(function(a){ return a.hub; });
+  function labelHit(n){
+    for(var i=0;i<hubs.length;i++){
+      var h=hubs[i], lines=hubLabelLines(h.name);
+      var x1=h.x-88, x2=h.x+88, y1=h.y+14, y2=h.y+30+lines*17;
+      if(n.x>x1-8 && n.x<x2+8 && n.y>y1-8 && n.y<y2+8) return {x1:x1,x2:x2,y1:y1,y2:y2};
+    }
+    return null;
+  }
+  for(var pass=0;pass<90;pass++){
+    var moved=false;
+    items.forEach(function(n){
+      var hit=labelHit(n);
+      if(hit){
+        var dl=n.x-(hit.x1-8), dr=(hit.x2+8)-n.x, dt=n.y-(hit.y1-8), db=(hit.y2+8)-n.y;
+        var m=Math.min(dl,dr,dt,db);
+        if(m===db) n.y=hit.y2+8; else if(m===dt) n.y=hit.y1-8; else if(m===dl) n.x=hit.x1-8; else n.x=hit.x2+8;
+        moved=true;
+      }
+    });
+    items.forEach(function(n){
+      hubs.forEach(function(h){
+        var minD=(h.area==="ERP Central")?60:32;
+        var dx=n.x-h.x, dy=n.y-h.y, d=Math.sqrt(dx*dx+dy*dy);
+        if(d<minD){ if(d<0.01){ dx=0.7; dy=0.7; d=1; } n.x=h.x+dx/d*minD; n.y=h.y+dy/d*minD; moved=true; }
+      });
+    });
+    for(var i=0;i<items.length;i++){
+      for(var j=i+1;j<items.length;j++){
+        var a=items[i], b=items[j];
+        var dx=b.x-a.x, dy=b.y-a.y, d=Math.sqrt(dx*dx+dy*dy), minD=22;
+        if(d<minD){ if(d<0.01){ dx=1; dy=0; d=1; } var push=(minD-d)/2, ux=dx/d, uy=dy/d;
+          a.x-=ux*push; a.y-=uy*push; b.x+=ux*push; b.y+=uy*push; moved=true; }
+      }
+    }
+    items.forEach(function(n){
+      var cx=Math.max(14,Math.min(1146,n.x)), cy=Math.max(14,Math.min(866,n.y));
+      if(cx!==n.x || cy!==n.y){ n.x=cx; n.y=cy; moved=true; }
+    });
+    if(!moved) break;
+  }
+  items.forEach(function(n){ n.x=Math.round(n.x); n.y=Math.round(n.y); });
+})();
 var svg=document.getElementById("cloudSvg"), detail=document.getElementById("detail");
 var activeArea=null, selectedId=null;
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -611,13 +669,17 @@ function render(){
     html+='<circle cx="'+n.x+'" cy="'+n.y+'" r="'+(n.kind==="area"?27:18)+'" fill="rgba(0,0,0,0)"/>';
     html+="</g>";
   });
-  /* Labels are drawn in a final pass, on top of every node and line, so no point
-     or edge can cover a label or make a connection look like it lands beside it. */
+  /* Labels are drawn in a final pass, on top of every node and line. Only the
+     area names and the ONE selected point carry a text label: labeling every
+     point of the active area at once made the names pile on top of each other,
+     cover the ERP center and cross the lines, so connections looked like they
+     landed beside their point. The selected point's label sits directly above
+     its own point, centered on the same x the shape and its edges use. */
   nodes.forEach(function(n){
     var dim=activeArea && n.area!==activeArea;
     if(dim) return;
     if(n.kind==="area" && n.area!=="ERP Central") html+='<g data-nid="'+n.id+'">'+hubLabel(n)+"</g>";
-    if(n.kind!=="area" && ((activeArea && n.area===activeArea) || (sel && sel.id===n.id))) html+='<g data-nid="'+n.id+'"><text class="nlabel" x="'+n.x+'" y="'+(n.y-16)+'" text-anchor="middle">'+esc(n.name)+"</text></g>";
+    if(n.kind!=="area" && sel && sel.id===n.id) html+='<g data-nid="'+n.id+'"><text class="nlabel" x="'+n.x+'" y="'+(n.y-16)+'" text-anchor="middle">'+esc(n.name)+"</text></g>";
   });
   svg.innerHTML=html;
 }
@@ -792,7 +854,7 @@ if("IntersectionObserver" in window && !PRM){
 var flowWrap=document.getElementById('flowSteps'), flowDetail=document.getElementById('flowDetail');
 FLOW.forEach(function(f,i){
   var b=document.createElement('button'); b.className='step'+(i===0?' active':''); b.setAttribute('role','tab');
-  b.innerHTML='<span class="step-num">'+(i+1)+'</span><b>'+f.t+'</b><span>'+f.s+'</span>';
+  b.innerHTML='<span class="step-num">'+(i+1)+'</span><b>'+f.t+'</b><span class="step-sub">'+f.s+'</span>';
   b.addEventListener('click',function(){ selectFlow(i); });
   flowWrap.appendChild(b);
 });
