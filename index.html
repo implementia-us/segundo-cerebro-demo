@@ -175,6 +175,46 @@ section{padding:28px 0}
 .script blockquote{margin:0;font-size:17px;line-height:1.6;font-weight:600}
 .script ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px}
 .script li{margin:7px 0}
+.method-quote{background:var(--navy);color:#fff;border-radius:20px;padding:22px}
+.method-quote p{font-size:18px;line-height:1.6;font-weight:600}
+.method-quote span{display:block;margin-top:10px;font-size:13px;color:#b9c9da;font-weight:700}
+.layer-card{position:relative;overflow:hidden}
+.layer-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--teal)}
+.layer-card.c2::before{background:var(--blue)}
+.layer-card.c3::before{background:var(--violet)}
+.layer-num{font-family:"Sora";font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.ops{grid-template-columns:1fr}}
+.op-num{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-family:"Sora"}
+.tool-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tool-list span{font-size:12.5px;font-weight:700;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:8px 11px}
+.map-table{width:100%;border-collapse:collapse;font-size:14px}
+.map-table th,.map-table td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.map-table th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.map-table td:first-child{font-weight:800;white-space:nowrap}
+@media(max-width:700px){.map-table td:first-child{white-space:normal}.map-table th,.map-table td{padding:9px 8px;font-size:13px}}
+.speech-shell{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.speech-block{padding:24px;border-bottom:1px solid var(--line)}
+.speech-block:last-child{border-bottom:0}
+.speech-block h3{font-size:21px;margin:6px 0 10px}
+.speech-block p{color:var(--muted);font-size:15px;margin:8px 0}
+.speech-block p b{color:var(--ink)}
+.speech-tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:var(--teal-soft);color:var(--teal);display:inline-block}
+.speech-60{background:var(--navy);color:#fff;padding:26px}
+.speech-60 h3{font-size:24px;margin:8px 0 12px}
+.speech-60 p{color:#dbe6f2;font-size:16px;line-height:1.65;margin:10px 0}
+.speech-60 .speech-tag{background:rgba(255,255,255,.14);color:#7ee8d8}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.obj-grid{grid-template-columns:1fr}}
+.obj{background:var(--surface2);border-radius:16px;padding:18px}
+.obj h4{margin:0 0 8px;font-size:15px}
+.obj p{font-size:14px;color:var(--muted);margin:0}
+.cta-box{background:var(--teal);color:#fff;border-radius:20px;padding:24px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center}
+@media(max-width:800px){.cta-box{grid-template-columns:1fr}}
+.cta-box h3{font-size:22px}
+.cta-box p{color:#d9f0eb;font-size:14px;margin-top:8px}
+.cta-steps{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:16px;font-size:14px}
+.cta-steps li{margin:6px 0}
 footer{padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
 </style>
 </head>
@@ -182,7 +222,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
 <header class="topbar"><div class="wrap topbar-in">
   <div class="brand"><span class="brand-dot">2C</span> Segundo Cerebro <span class="sub" style="color:var(--muted);font-weight:600">· Demo para presentar</span></div>
   <nav class="nav" aria-label="Secciones">
-    <a href="#cerebro">El cerebro</a><a href="#flujo">Flujo del cliente</a><a href="#modulos">Módulos</a><a href="#tablero">Tablero</a><a href="#plan">Plan</a>
+    <a href="#cerebro">El cerebro</a><a href="#flujo">Flujo del cliente</a><a href="#modulos">Módulos</a><a href="#tablero">Tablero</a><a href="#metodo">Método</a><a href="#plan">Plan</a><a href="#speech">Speech de venta</a>
   </nav>
 </div></header>
 
@@ -305,6 +345,42 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
     </div>
   </section>
 
+  <!-- METODO -->
+  <section id="metodo">
+    <div class="sec-head"><div><h2>El Método: cómo funciona el Segundo Cerebro por dentro</h2><p>Resumen destilado de lo que explican Andrej Karpathy, creador del concepto LLM Wiki y uno de los ingenieros de IA más respetados del mundo, Tiago Forte, autor de Building a Second Brain, y los equipos que hoy venden e implementan este sistema en empresas. No es guardar archivos. Es compilar el conocimiento una sola vez y mantenerlo vivo.</p></div></div>
+
+    <div class="method-quote">
+      <p>La mayoría de las IA busca pedacitos sueltos en cada pregunta y arranca de cero cada vez. Este método hace lo contrario: lee cada fuente una vez, la convierte en conocimiento conectado y lo deja escrito para siempre. La próxima respuesta ya parte de todo lo aprendido.</p>
+      <span>La frase de Karpathy que lo resume: el editor es la superficie, el modelo de IA es el programador y la wiki es el código. En una empresa: los archivos son la memoria, la IA es quien la mantiene y el cerebro es el sistema que queda.</span>
+    </div>
+
+    <div class="sec-head" style="margin-top:26px"><div><h2 style="font-size:24px">Las tres capas</h2><p>Todo el sistema se apoya en tres capas. Si falta una, el cerebro se desordena o muere.</p></div></div>
+    <div class="grid3">
+      <article class="card layer-card"><span class="layer-num">Capa 1</span><h3>Fuentes crudas, intactas</h3><p>Lo que la empresa produce todos los días: mails, chats, documentos, planillas, transcripciones de reuniones, datos del CRM, facturas, fotos de obra y capturas web.</p><ul><li>Entran tal cual llegan, sin editar</li><li>Nunca se modifican: son la prueba de dónde salió cada dato</li><li>Si una fuente estaba mal, entra otra que la corrige, la original queda</li></ul></article>
+      <article class="card layer-card c2"><span class="layer-num">Capa 2</span><h3>La wiki: el conocimiento compilado</h3><p>Páginas vivas que escribe y mantiene la IA: una ficha por cliente, proyecto, proceso, persona y concepto, todas enlazadas entre sí como en el mapa que viste arriba.</p><ul><li>Una sola verdad vigente por tema, sin versiones contradictorias</li><li>Cada ficha lleva fecha y la fuente de la que salió</li><li>Casi nunca se escribe a mano: es territorio de la IA</li></ul></article>
+      <article class="card layer-card c3"><span class="layer-num">Capa 3</span><h3>El esquema: la constitución</h3><p>El documento que la IA lee primero, siempre. Dice cómo se organiza la wiki, qué reglas sigue, cómo se nombra cada cosa y cómo tiene que actuar cada agente.</p><ul><li>En la práctica es un archivo tipo METODO o CLAUDE que ordena todo el sistema</li><li>Cada corrección que hacés queda escrita ahí y el error no se repite</li><li>Es lo que convierte a una IA genérica en una mantenedora disciplinada de tu empresa</li></ul></article>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <article class="card"><h3>Los dos archivos de control</h3><ul><li><b>El índice:</b> el catálogo de todo lo que existe en el cerebro, una línea por página. La IA lo lee primero en cada consulta y lo actualiza con cada entrada nueva. En esta demo es el mapa de 167 puntos que recorriste.</li><li><b>El registro cronológico:</b> cada operación que pasa en el sistema queda anotada, en orden, sin editar lo anterior. No es un diario personal, es la auditoría de qué hizo el cerebro y cuándo.</li></ul></article>
+      <article class="card"><h3>Por qué los cerebros anteriores fracasaban</h3><p>Todos los sistemas de notas, carpetas compartidas y wikis internas mueren por la misma razón: mantenerlos cuesta tiempo de gente. Cuando mantener supera el valor que aporta, el equipo lo abandona.</p><p style="margin-top:8px"><b>La vuelta de este método es simple: el mantenimiento lo hace la IA, no tu equipo.</b> Tu gente solo hace dos cosas, meter lo que pasa en el día y preguntar cuando necesita algo. El resto se ordena solo y el valor crece con el uso.</p></article>
+    </div>
+
+    <div class="sec-head" style="margin-top:26px"><div><h2 style="font-size:24px">Las tres operaciones de todos los días</h2><p>El cerebro trabaja en un ciclo permanente de tres movimientos.</p></div></div>
+    <div class="ops">
+      <article class="card"><div class="op-num">1</div><h3>Ingesta: entra una fuente</h3><p>Un documento, una reunión o una conversación cae en la entrada. La IA lo lee, marca los datos clave, escribe su página de resumen y actualiza todas las páginas que esa fuente toca.</p><ul><li>Una sola fuente puede actualizar entre 10 y 15 páginas</li><li>Si contradice algo anterior, queda marcado para revisar</li><li>El dueño decide cuánto delega y cuánto revisa en este paso</li></ul></article>
+      <article class="card"><div class="op-num">2</div><h3>Consulta: preguntás en lenguaje normal</h3><p>Le preguntás al cerebro como le preguntás a tu mejor empleado. La IA lee el índice, va a las páginas relevantes, sintetiza y responde con citas a las fuentes originales.</p><ul><li>Responde desde tu contexto real, no desde conocimiento genérico</li><li>Si la respuesta es buena, se archiva como página nueva</li><li>El sistema también crece con cada pregunta, no solo con cada fuente</li></ul></article>
+      <article class="card"><div class="op-num">3</div><h3>Revisión: el lint periódico</h3><p>Cada tanto se le pide a la IA que revise el cerebro entero buscando problemas, con una sola instrucción.</p><ul><li>Contradicciones entre páginas y datos que quedaron viejos</li><li>Páginas huérfanas que nadie enlaza y conceptos nombrados sin página propia</li><li>Propone las correcciones y las aplica sobre la marcha</li></ul></article>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <article class="card"><h3>Las herramientas que nombra el método</h3><p>El método original se monta con piezas simples y reemplazables, esa es parte de su fuerza.</p><div class="tool-list"><span>Obsidian: la bóveda visual de archivos conectados</span><span>Web Clipper: capturar la web en un clic</span><span>Claude Code: la IA que compila y mantiene</span><span>Archivos de texto simples: el formato que nunca queda obsoleto</span><span>Graphify: el grafo cuando la wiki ya es grande</span><span>GitHub: historial, respaldo y acceso desde cualquier lado</span><span>Acceso móvil: preguntar al cerebro desde el teléfono, estés donde estés</span></div><p style="margin-top:10px">Cuando el volumen crece, el índice solo ya no alcanza: una herramienta de grafo como Graphify mapea todo y la IA consulta el grafo en vez de abrir archivo por archivo. Menos costo por consulta, respuestas más rápidas y más precisas.</p></article>
+      <article class="card"><h3>Qué hace la IA adentro, exactamente</h3><ul><li><b>Compila:</b> lee cada fuente una vez y la convierte en páginas conectadas</li><li><b>Escribe y mantiene:</b> crea fichas, actualiza las que toca cada novedad y cuida índice y registro</li><li><b>Responde con fuente:</b> cada respuesta cita de dónde salió, se puede auditar</li><li><b>Detecta problemas:</b> contradicciones, datos vencidos y huecos de conocimiento</li><li><b>Trabaja a la vista:</b> ves en tiempo real qué edita, para aprobar o corregir sobre la marcha</li></ul><p style="margin-top:8px">Por eso un agente con cerebro no inventa: lee la misma fuente que lee tu equipo, con tus precios, tus reglas y tu historia.</p></article>
+    </div>
+
+    <div class="card" style="margin-top:14px"><h3>Así se traduce el método a esta empresa de ejemplo</h3><div><table class="map-table"><tr><th>Pieza del método</th><th>En Vertex Build Co.</th></tr><tr><td>Fuentes crudas</td><td>Chats de WhatsApp, mails, cotizaciones, facturas, planillas de stock y actas de obra que entran sin editar</td></tr><tr><td>La wiki compilada</td><td>Las fichas vivas de clientes, proyectos, productos y procesos que alimentan al ERP, al CRM y a los agentes</td></tr><tr><td>El esquema</td><td>Las reglas comerciales de la empresa: precios, márgenes, zonas, tonos de atención y permisos por rol</td></tr><tr><td>El índice</td><td>El mapa del cerebro de esta página: 13 áreas, cada punto con su responsable y sus conexiones</td></tr><tr><td>La IA mantenedora</td><td>Los 26 agentes que viste en la nube: vendedor, cobrador, agendador, reclutador, analista y asistente del dueño</td></tr><tr><td>La operación diaria</td><td>GoHighLevel o el CRM que uses ejecuta, QuickBooks registra la plata y el cerebro guarda lo que la empresa sabe</td></tr></table></div><p style="margin-top:10px">El resultado que promete el método, dicho simple: el cerebro termina sabiendo cosas que a las personas se les olvidan, porque recuerda todo lo que le fueron dando, conectado y listo para responder.</p></div>
+  </section>
+
   <!-- PLAN -->
   <section id="plan">
     <div class="sec-head"><div><h2>Cómo se arma, paso a paso</h2><p>Así se lo presentás a cualquier dueño: sin humo, en fases, con la empresa funcionando desde la primera semana.</p></div></div>
@@ -313,6 +389,100 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
       <div class="phase"><span>Fase 2 · Semanas 2 y 3</span><h3>ERP + CRM + QuickBooks</h3><p>Conectamos operación, ventas y contabilidad. Las facturas y los cobros empiezan a viajar solos.</p></div>
       <div class="phase"><span>Fase 3 · Semana 4</span><h3>Agentes de IA</h3><p>Prende el vendedor 24/7 y el asistente interno, entrenados con las reglas y precios de esa empresa.</p></div>
       <div class="phase"><span>Fase 4 · En adelante</span><h3>Tablero y mejora</h3><p>El dueño mira su tablero cada mañana y el cerebro aprende: cada venta, proyecto y cobro lo hace más preciso.</p></div>
+    </div>
+  </section>
+
+  <!-- SPEECH DE VENTA -->
+  <section id="speech">
+    <div class="sec-head"><div><h2>Speech de venta completo</h2><p>El guion entero para la reunión, destilado de lo que dicen Karpathy, Tiago Forte y los que hoy venden este sistema. Está pensado para decirlo en voz alta mientras mostrás el cerebro de arriba. Sin tecnicismos, en el orden en que un dueño necesita escucharlo: primero el dolor, después la idea, después la prueba y al final un paso siguiente chico.</p></div></div>
+
+    <div class="speech-shell">
+      <div class="speech-60">
+        <span class="speech-tag">Primero esto: la versión de 60 segundos</span>
+        <h3>Si solo tenés un minuto, decí esto</h3>
+        <p>Tu empresa hoy depende de tu memoria y de la memoria de tu gente. La historia de cada cliente está en un WhatsApp, los precios en una planilla que entiende uno solo y las decisiones en tu cabeza. Si vos faltás un mes, se frena todo.</p>
+        <p>Nosotros te construimos el Segundo Cerebro de tu empresa: un solo lugar donde vive todo lo que tu empresa sabe, conectado con tu CRM, tu contabilidad de QuickBooks, un vendedor de IA que atiende las 24 horas, la recepción que delega sola y un tablero donde ves todo, hasta cuánto se facturó hoy. Y arriba de ese cerebro trabaja la IA, que lo mantiene sola, así que cada día sabe más de tu negocio y responde como responderías vos.</p>
+        <p>Ya lo tenemos corriendo en empresas reales y es el mismo sistema con el que trabajamos nosotros. El primer paso es una reunión de escucha: me contás cómo trabaja tu empresa y te muestro el cerebro que le construiríamos.</p>
+      </div>
+
+      <div class="speech-block">
+        <span class="speech-tag">Bloque 1 - Apertura</span>
+        <h3>El dolor, con las palabras que usan los dueños</h3>
+        <p>Te hago una pregunta simple para arrancar. <b>Si mañana vos no podés venir por un mes, tu empresa sigue funcionando igual.</b></p>
+        <p>En la mayoría de las empresas que visito, la respuesta honesta es que no. Y no es por la gente. Es porque todo el conocimiento vive repartido: una parte en tu cabeza, otra en el WhatsApp del encargado, otra en mails que nadie encuentra y otra en planillas que solo entiende el que las hizo.</p>
+        <p>El cliente pregunta algo y la respuesta depende de quién agarre el teléfono. Se va un empleado bueno y se lleva media empresa en la cabeza. Entra uno nuevo y tarda meses en aprender lo que nadie escribió en ningún lado. Contratás una IA suelta y te responde cualquier cosa, porque no sabe nada de tu empresa.</p>
+        <p><b>Eso no es un problema de personal. Es un problema de memoria. Tu empresa no tiene un lugar donde vive todo lo que sabe.</b></p>
+      </div>
+
+      <div class="speech-block">
+        <span class="speech-tag">Bloque 2 - La idea</span>
+        <h3>Qué es el Segundo Cerebro</h3>
+        <p>Lo que implementamos se llama Segundo Cerebro de la empresa. Es el método que hoy usan los mejores ingenieros de inteligencia artificial del mundo, adaptado a una empresa real como la tuya.</p>
+        <p>La idea es simple. Todo lo que tu empresa sabe, clientes, precios, procesos, decisiones, historia y documentos, va a parar a un solo lugar, ordenado y conectado. Y arriba de ese lugar trabaja la inteligencia artificial. No una IA genérica que responde de manual. Una IA que lee tu empresa, conoce tus reglas, tus precios y tu forma de trabajar, y responde y actúa con eso.</p>
+        <p>La diferencia con todo lo que probaste antes es quién mantiene el sistema. Los sistemas de organización mueren porque mantenerlos le cuesta tiempo a tu gente. Acá el mantenimiento lo hace la IA: cada documento que entra, cada conversación y cada trabajo terminado, la IA lo procesa, lo conecta con lo que ya había y lo deja listo para usar. Vos y tu equipo solo hacen dos cosas: meter lo que pasa en el día y preguntar cuando necesitan algo. El resto se ordena solo.</p>
+        <p><b>Y el activo es tuyo.</b> No queda encerrado en la plataforma de nadie. Es tu conocimiento, en archivos tuyos, que crece todos los días. Si mañana aparece un modelo de IA mejor, se enchufa al mismo cerebro y tu empresa no pierde nada.</p>
+      </div>
+
+      <div class="speech-block">
+        <span class="speech-tag">Bloque 3 - Qué incluye</span>
+        <h3>El sistema completo, pieza por pieza</h3>
+        <p>El Segundo Cerebro no es solo una base de conocimiento. Es el sistema entero trabajando sobre esa base. Mostralo en el mapa de arriba, tocando cada área mientras lo nombrás:</p>
+        <ul style="margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:15px">
+          <li style="margin:6px 0"><b style="color:var(--ink)">El cerebro visual:</b> un mapa vivo de tu empresa, cada área, cada persona, cada agente y cada sistema, y cómo se conecta todo</li>
+          <li style="margin:6px 0"><b style="color:var(--ink)">El CRM con sus workflows:</b> cada lead entra, queda registrado y lo trabajan flujos automáticos de entrada, seguimiento, cotización, visita, venta ganada y postventa. Nada queda en un chat perdido</li>
+          <li style="margin:6px 0"><b style="color:var(--ink)">Recepción inteligente:</b> recibe por teléfono, WhatsApp, mail y web, clasifica cada contacto y lo delega al área correcta, con la recepción IA cubriendo las 24 horas</li>
+          <li style="margin:6px 0"><b style="color:var(--ink)">El ERP y la operación conectados:</b> pedidos, inventario, compras y proyectos hablando con ventas y con contabilidad, sin tipear dos veces lo mismo</li>
+          <li style="margin:6px 0"><b style="color:var(--ink)">QuickBooks conectado:</b> la factura nace de la cotización, el cobro se concilia solo y el contador trabaja sobre datos vivos, no sobre planillas viejas</li>
+          <li style="margin:6px 0"><b style="color:var(--ink)">El vendedor IA 24/7:</b> atiende y vende por WhatsApp, califica, responde con tus precios y tus reglas y pasa a una persona en el punto exacto que vos definas</li>
+          <li style="margin:6px 0"><b style="color:var(--ink)">El tablero del dueño:</b> una sola pantalla con cuánto se facturó, qué hay por cobrar, qué cotizaciones están abiertas y qué proyectos están activos o atrasados</li>
+          <li style="margin:6px 0"><b style="color:var(--ink)">La capa de preguntas:</b> le preguntás al sistema en lenguaje normal, como a tu mejor empleado, y responde desde los datos de tu empresa, con la fuente de cada respuesta</li>
+        </ul>
+        <p>Fijate el orden, porque es el argumento central: <b>primero va el cerebro, porque los agentes son tan buenos como lo que saben de tu negocio.</b> Un vendedor IA sin cerebro inventa. Un vendedor IA que lee el cerebro vende como venderías vos.</p>
+      </div>
+
+      <div class="speech-block">
+        <span class="speech-tag">Bloque 4 - Por qué dura</span>
+        <h3>Los argumentos más fuertes del mercado, en criollo</h3>
+        <ul style="margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:15px">
+          <li style="margin:6px 0"><b style="color:var(--ink)">El conocimiento se compila una vez y se mantiene,</b> no se busca de cero en cada pregunta. Es la diferencia entre una IA que improvisa con pedacitos y una que trabaja sobre la síntesis viva de tu empresa</li>
+          <li style="margin:6px 0"><b style="color:var(--ink)">El mantenimiento tiende a cero,</b> porque lo hace la IA. El valor crece solo, con cada venta, cada obra y cada reclamo que entra</li>
+          <li style="margin:6px 0"><b style="color:var(--ink)">Cada trabajo terminado enseña al siguiente.</b> Lo que se aprende una vez queda en el cerebro y la próxima vez el sistema ya lo sabe</li>
+          <li style="margin:6px 0"><b style="color:var(--ink)">El activo es tuyo,</b> en archivos simples y formatos comunes. Si cambia el modelo de IA o cambiás de proveedor, el cerebro queda</li>
+          <li style="margin:6px 0"><b style="color:var(--ink)">Tiago Forte lo mide así:</b> el valor de un segundo cerebro no es lo que entra, es lo que sale. Propuestas más rápidas, decisiones con respaldo y un equipo que no arranca de cero cada vez</li>
+        </ul>
+      </div>
+
+      <div class="speech-block">
+        <span class="speech-tag">Bloque 5 - La prueba</span>
+        <h3>Esto ya está corriendo, no es una diapositiva</h3>
+        <p>Esto no es una presentación de algo que vamos a inventar. Es lo que ya corre todos los días en empresas reales: una constructora con su agente de WhatsApp atendiendo clientes y su tablero del dueño, una empresa de steel framing con su campaña comercial por zonas y su pipeline de cotizaciones, y una operación de staffing con su asistente de reclutamiento trabajando sobre la base de candidatos. Cada empresa con su cerebro propio y la misma forma de trabajar.</p>
+        <p>Y lo más importante: <b>nosotros corremos nuestra propia operación sobre este mismo sistema.</b> El cerebro que te estoy mostrando es el que usamos para trabajar. No vendemos humo, vendemos lo que ya está andando. Por eso esta demo se recorre tocando puntos reales de funcionamiento, con workflows, responsables y conexiones, y no con promesas genéricas.</p>
+      </div>
+
+      <div class="speech-block">
+        <span class="speech-tag">Bloque 6 - Objeciones</span>
+        <h3>Las respuestas cuando el dueño duda</h3>
+        <div class="obj-grid">
+          <div class="obj"><h4>Ya tengo CRM y QuickBooks</h4><p>Perfecto, es la mejor base para arrancar. El problema hoy no es que te falten programas, es que no se hablan entre sí y ninguno guarda lo que tu empresa aprende. El cerebro los conecta y les pone la memoria arriba.</p></div>
+          <div class="obj"><h4>La IA inventa respuestas</h4><p>Una IA suelta, sí. Por eso el orden importa: primero el cerebro con tus precios, tus reglas y tu historia, y recién después los agentes que leen de ahí. Y cada respuesta sale con su fuente, se puede auditar.</p></div>
+          <div class="obj"><h4>No tengo tiempo para mantener otro sistema</h4><p>Es la objeción que mata a todos los sistemas anteriores y es justo la que este método resuelve. Mantenerlo no es trabajo de tu equipo, es trabajo de la IA. Tu equipo solo captura y pregunta.</p></div>
+          <div class="obj"><h4>Quedo atado a un proveedor</h4><p>No. El cerebro vive en archivos simples que son tuyos, en una estructura que controlás vos. Cambia el modelo de IA mañana y el cerebro se queda, se enchufa el nuevo y seguís.</p></div>
+          <div class="obj"><h4>Suena grande para mi empresa</h4><p>No se vende todo junto ni se arma todo de golpe. Se arranca por el dolor más caro, una recepción que no pierde contactos, un CRM que sigue solo o un tablero para ver la plata, y el cerebro crece por fases con la empresa funcionando.</p></div>
+          <div class="obj"><h4>Mi equipo no es técnico</h4><p>No tiene que serlo. La gente pregunta en lenguaje normal y captura como ya trabaja hoy. La complejidad la absorbe el sistema, no tu equipo.</p></div>
+        </div>
+      </div>
+
+      <div class="speech-block">
+        <span class="speech-tag">Bloque 7 - Cierre</span>
+        <h3>El paso siguiente, chico y concreto</h3>
+        <p>No tenés que decidir hoy el sistema entero. El paso siguiente es <b>una reunión de escucha</b>. Nos sentamos, me contás cómo trabaja tu empresa hoy, dónde se traba y qué te saca el sueño, y de ahí sale el programa con nombre y apellido para tu empresa: qué cerebro se construye primero, en qué orden y qué resultado se mide.</p>
+        <p>El cerebro se construye una vez y después crece solo, todos los días, con cada cosa que tu empresa hace. <b>La pregunta no es si tu empresa va a tener uno. La pregunta es cuánto tiempo más va a seguir dependiendo de tu memoria.</b></p>
+      </div>
+    </div>
+
+    <div class="cta-box" style="margin-top:14px">
+      <div><h3>Cómo usar esta presentación en la reunión</h3><p>Un orden que funciona: abrí el cerebro y dejá que el recorrido automático muestre las áreas, pasá al flujo del cliente, mostrá el tablero del dueño y recién ahí contá el método. Cerrá con el speech de 60 segundos y la reunión de escucha como único paso siguiente.</p></div>
+      <ol class="cta-steps"><li>1. Cerebro: que lo toquen, que vean gente, agentes y workflows reales</li><li>2. Flujo: un cliente de principio a fin, sin tipear dos veces</li><li>3. Método: tres capas y mantenimiento por IA</li><li>4. Cierre: reunión de escucha, fecha concreta</li></ol>
     </div>
   </section>
 
